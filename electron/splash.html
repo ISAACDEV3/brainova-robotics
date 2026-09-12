@@ -1,10 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <style>
   *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
   body {
     background: transparent;
     display: flex;
@@ -12,137 +11,90 @@
     justify-content: center;
     height: 100vh;
     overflow: hidden;
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Cairo', Roboto, sans-serif;
     user-select: none;
   }
-
-  /* Main Card — dark blue background */
   .splash-card {
-    width: 480px;
-    height: 310px;
-    background: #0A1628;
-    border-radius: 10px;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    box-shadow: 0 12px 50px rgba(0, 0, 0, 0.6);
+    width: 400px;
+    height: 250px;
+    background: #0D121F;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 40px 48px;
+    padding: 30px;
     position: relative;
-    gap: 28px;
+    gap: 18px;
   }
-
-  /* Top: Brand Name */
-  .brand-row {
-    display: flex;
-    align-items: baseline;
-    gap: 0;
-    line-height: 1;
+  .logo-img {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
   }
-
-  .brand-main {
-    font-size: 2.1rem;
-    font-weight: 800;
-    letter-spacing: 1px;
-  }
-
-  .brand-yellow {
-    color: #F5A623;
-  }
-
-  .brand-separator {
-    color: rgba(255, 255, 255, 0.25);
-    font-weight: 300;
-    margin: 0 8px;
-  }
-
-  .brand-blue {
-    color: #38BDF8;
-  }
-
-  .brand-version {
-    margin-left: 12px;
-    font-size: 1rem;
-    font-weight: 400;
-    color: rgba(255, 255, 255, 0.35);
-    letter-spacing: 0;
-  }
-
-  /* Center: Logo */
-  .logo-frame {
+  .brand-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #F8FAFC;
+    letter-spacing: -0.3px;
     display: flex;
     align-items: center;
     justify-content: center;
+    gap: 6px;
   }
-
-  .logo-frame img {
-    width: 88px;
-    height: 88px;
-    object-fit: contain;
+  .brand-title .accent {
+    color: #0284C7;
   }
-
-  /* Bottom: Loading text */
-  .loading-text {
-    font-size: 0.85rem;
-    color: rgba(255, 255, 255, 0.38);
-    font-weight: 400;
-    letter-spacing: 0.2px;
-    min-height: 20px;
-    text-align: center;
-    transition: opacity 0.3s ease;
+  .version-tag {
+    font-size: 0.7rem;
+    color: #64748B;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-family: monospace;
+  }
+  .progress-container {
+    width: 160px;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 99px;
+    overflow: hidden;
+    position: relative;
+    margin-top: 4px;
+  }
+  .progress-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 40%;
+    background: #0284C7;
+    border-radius: 99px;
+    animation: indeterminate 1.2s infinite ease-in-out;
+  }
+  @keyframes indeterminate {
+    0%   { left: -40%; width: 30%; }
+    50%  { left: 30%;  width: 50%; }
+    100% { left: 100%; width: 40%; }
   }
 </style>
 </head>
 <body>
   <div class="splash-card">
-
-    <!-- Top: App Name -->
-    <div class="brand-row">
-      <span class="brand-main">
-        <span class="brand-yellow">BRAINOVA</span><span class="brand-separator">|</span><span class="brand-blue">ROBOTICS</span>
-      </span>
-      <span class="brand-version">v 1.0.3</span>
+    <img src="../assets/images/robot.png" alt="Brainova Robotics" class="logo-img">
+    <div style="text-align: center;">
+      <div class="brand-title">
+        <span>Brainova</span>
+        <span class="accent">Robotics</span>
+        <span class="version-tag">1.0.3</span>
+      </div>
+      <div style="font-size: 0.76rem; color: #94A3B8; margin-top: 4px;">نظام الإدارة الأكاديمية المتكامل</div>
     </div>
-
-    <!-- Center: Logo -->
-    <div class="logo-frame">
-      <img src="../assets/images/robot.png" alt="Brainova Robotics" />
+    <div class="progress-container">
+      <div class="progress-bar"></div>
     </div>
-
-    <!-- Bottom: Dynamic Loading Text -->
-    <div class="loading-text" id="loadingText">Loading configuration...</div>
-
   </div>
-
-  <script>
-    const steps = [
-      "Loading configuration...",
-      "Initializing workspace...",
-      "Loading student database...",
-      "Preparing dashboard..."
-    ];
-
-    let i = 0;
-    const el = document.getElementById('loadingText');
-
-    const interval = setInterval(() => {
-      i++;
-      if (i < steps.length) {
-        el.style.opacity = '0';
-        setTimeout(() => {
-          el.textContent = steps[i];
-          el.style.opacity = '1';
-        }, 200);
-      } else {
-        clearInterval(interval);
-        el.style.opacity = '0';
-        setTimeout(() => {
-          el.textContent = "Ready.";
-          el.style.opacity = '1';
-        }, 200);
-      }
-    }, 550);
-  </script>
 </body>
 </html>

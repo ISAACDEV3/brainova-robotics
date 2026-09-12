@@ -587,49 +587,43 @@ document.addEventListener('DOMContentLoaded', () => {
         label: "إجمالي الطلاب المسجلين",
         value: students.length,
         sub: `${lowBalanceCount > 0 ? lowBalanceCount + ' نفدت حصصهم' : 'جميعهم نشطون'}`,
-        icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
-        color: '#38BDF8',
-        trendClass: 'trend-badge--positive'
+        icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
+        trendClass: lowBalanceCount > 0 ? 'trend-badge--pending' : 'trend-badge--positive'
       },
       {
         label: "إيرادات هذا الشهر",
         value: `${monthlyRevenue.toLocaleString('ar-DZ')} دج`,
         sub: now.toLocaleString('ar-DZ', { month: 'long', year: 'numeric' }),
-        icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>`,
-        color: '#10B981',
-        trendClass: monthlyRevenue > 0 ? 'trend-badge--positive' : 'trend-badge--pending'
+        icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>`,
+        trendClass: monthlyRevenue > 0 ? 'trend-badge--positive' : 'trend-badge--neutral'
       },
       {
         label: "نسبة الحضور الكلية",
         value: `${attendanceRate}%`,
         sub: `${presentRecords} حضور من أصل ${totalAttRecords} سجل`,
-        icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>`,
-        color: attendanceRate >= 80 ? '#10B981' : attendanceRate >= 60 ? '#F59E0B' : '#EF4444',
+        icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>`,
         trendClass: attendanceRate >= 80 ? 'trend-badge--positive' : 'trend-badge--pending'
       },
       {
         label: "إجمالي التحصيلات المالية",
         value: `${totalRevenue.toLocaleString('ar-DZ')} دج`,
         sub: `${payments.length} وصل موثق`,
-        icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>`,
-        color: '#A78BFA',
+        icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>`,
         trendClass: 'trend-badge--positive'
       },
       {
         label: "طلبات التسجيل المعلقة",
         value: pendingCount,
         sub: pendingCount > 0 ? 'تتطلب المراجعة والقبول' : 'لا توجد طلبات معلقة',
-        icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
-        color: pendingCount > 0 ? '#F59E0B' : '#10B981',
-        trendClass: pendingCount > 0 ? 'trend-badge--pending' : 'trend-badge--positive'
+        icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
+        trendClass: pendingCount > 0 ? 'trend-badge--pending' : 'trend-badge--neutral'
       },
       {
         label: "الأفواج التدريبية النشطة",
         value: groups.length,
         sub: `${schedule.length} حصص مبرمجة أسبوعياً`,
-        icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>`,
-        color: '#38BDF8',
-        trendClass: 'trend-badge--positive'
+        icon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>`,
+        trendClass: 'trend-badge--neutral'
       }
     ];
 
@@ -639,9 +633,9 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="stat-card">
           <div class="stat-card__top">
             <span class="stat-card__title">${s.label}</span>
-            <div class="stat-card__icon-badge" style="color:${s.color}; background:${s.color}1a;">${s.icon}</div>
+            <div class="stat-card__icon">${s.icon}</div>
           </div>
-          <div class="stat-card__value" style="color:${s.color};">${s.value}</div>
+          <div class="stat-card__value">${s.value}</div>
           <div class="stat-card__footer">
             <span class="trend-badge ${s.trendClass}">${s.sub}</span>
           </div>
@@ -690,38 +684,38 @@ document.addEventListener('DOMContentLoaded', () => {
       const areaD = `${lineD} L ${points[points.length - 1].x.toFixed(1)} ${padTop + plotH} L ${points[0].x.toFixed(1)} ${padTop + plotH} Z`;
 
       chartContainer.innerHTML = `
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; padding:0 6px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; padding:0 4px;">
           <div style="font-size:0.75rem; color:#94A3B8;">
-            إجمالي 6 أشهر: <strong style="color:#38BDF8; font-family:monospace;">${total6.toLocaleString()} دج</strong>
+            إجمالي 6 أشهر: <strong style="color:#F8FAFC; font-weight:700;">${total6.toLocaleString()} دج</strong>
           </div>
-          <div style="font-size:0.72rem; color:#94A3B8;">
-            المعدل الشهري: <strong style="color:#10B981; font-family:monospace;">${avgMonthly.toLocaleString()} دج</strong>
+          <div style="font-size:0.75rem; color:#94A3B8;">
+            المعدل الشهري: <strong style="color:#F8FAFC; font-weight:700;">${avgMonthly.toLocaleString()} دج</strong>
           </div>
         </div>
         <div style="position:relative; width:100%;">
           <svg class="analytics-chart-svg" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none">
             <defs>
               <linearGradient id="chartAreaGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#0284C7" stop-opacity="0.28"/>
+                <stop offset="0%" stop-color="#0284C7" stop-opacity="0.14"/>
                 <stop offset="100%" stop-color="#0284C7" stop-opacity="0.0"/>
               </linearGradient>
             </defs>
             <!-- Gridlines -->
-            <line x1="${padX}" y1="${padTop}" x2="${w - padX}" y2="${padTop}" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 3"/>
-            <line x1="${padX}" y1="${padTop + (plotH / 2)}" x2="${w - padX}" y2="${padTop + (plotH / 2)}" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 3"/>
-            <line x1="${padX}" y1="${padTop + plotH}" x2="${w - padX}" y2="${padTop + plotH}" stroke="rgba(255,255,255,0.1)"/>
+            <line x1="${padX}" y1="${padTop}" x2="${w - padX}" y2="${padTop}" stroke="rgba(255,255,255,0.05)" stroke-dasharray="3 3"/>
+            <line x1="${padX}" y1="${padTop + (plotH / 2)}" x2="${w - padX}" y2="${padTop + (plotH / 2)}" stroke="rgba(255,255,255,0.05)" stroke-dasharray="3 3"/>
+            <line x1="${padX}" y1="${padTop + plotH}" x2="${w - padX}" y2="${padTop + plotH}" stroke="rgba(255,255,255,0.08)"/>
 
             <!-- Area & Line -->
             <path d="${areaD}" fill="url(#chartAreaGrad)" />
-            <path d="${lineD}" fill="none" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="${lineD}" fill="none" stroke="#0284C7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 
             <!-- Nodes & Labels -->
             ${points.map(p => `
-              <circle class="analytics-chart-dot" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.5" fill="${p.isCurrent ? '#10B981' : '#0F172A'}" stroke="${p.isCurrent ? '#10B981' : '#38BDF8'}" stroke-width="2">
+              <circle class="analytics-chart-dot" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.5" fill="${p.isCurrent ? '#0284C7' : '#0B0F17'}" stroke="#0284C7" stroke-width="2">
                 <title>${p.label}: ${p.value.toLocaleString()} دج</title>
               </circle>
-              <text x="${p.x.toFixed(1)}" y="${p.y < 35 ? p.y + 16 : p.y - 8}" font-size="9" font-weight="700" fill="${p.isCurrent ? '#10B981' : '#E2E8F0'}" text-anchor="middle" font-family="monospace">${p.value > 0 ? (p.value >= 1000 ? Math.round(p.value/1000) + 'k' : p.value) : '0'}</text>
-              <text x="${p.x.toFixed(1)}" y="${h - 6}" font-size="10" fill="${p.isCurrent ? '#38BDF8' : '#94A3B8'}" font-weight="${p.isCurrent ? '700' : '500'}" text-anchor="middle" font-family="inherit">${p.label}</text>
+              ${p.value > 0 ? `<text x="${p.x.toFixed(1)}" y="${p.y < 35 ? p.y + 15 : p.y - 8}" font-size="9" font-weight="600" fill="#94A3B8" text-anchor="middle" font-family="inherit">${p.value >= 1000 ? Math.round(p.value/1000) + 'k' : p.value}</text>` : ''}
+              <text x="${p.x.toFixed(1)}" y="${h - 6}" font-size="10" fill="${p.isCurrent ? '#F8FAFC' : '#64748B'}" font-weight="${p.isCurrent ? '700' : '500'}" text-anchor="middle" font-family="inherit">${p.label}</text>
             `).join('')}
           </svg>
         </div>
@@ -778,29 +772,29 @@ document.addEventListener('DOMContentLoaded', () => {
             <div style="display:flex; align-items:center; gap:10px;">
               ${UI_ICONS.shield(20)}
               <div>
-                <strong style="color:#10B981; font-size:0.88rem;">رادار استبقاء الطلاب ممتاز (Zero Retention Risk)</strong>
-                <div style="font-size:0.75rem; color:#94A3B8;">كافة الطلاب منتظمون في الحضور ولا توجد مخاطر انقطاع أو تأخرات حرجة.</div>
+                <strong style="color:#10B981; font-size:0.88rem;">حالة الحضور والاشتراكات ممتازة ومستقرة</strong>
+                <div style="font-size:0.75rem; color:#94A3B8;">كافة الطلاب منتظمون في الحضور ولا توجد اشتراكات متأخرة تتطلب المتابعة.</div>
               </div>
             </div>
-            <span class="status-pill status-pill--active" style="font-size:0.75rem;">100% نسبة استقرار</span>
+            <span class="status-pill status-pill--active" style="font-size:0.75rem;">100% انتظام الطلاب</span>
           </div>
         `;
       } else {
         retentionContainer.innerHTML = `
-          <div class="card" style="border:1px solid rgba(239,68,68,0.28); background:linear-gradient(145deg, rgba(30,15,20,0.6) 0%, rgba(15,23,42,0.85) 100%); border-radius:12px; padding:16px 18px;">
+          <div class="card" style="border:1px solid #1E293B; border-right:4px solid #EF4444; background:#111726; border-radius:10px; padding:16px 18px;">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
               <div style="display:flex; align-items:center; gap:10px;">
-                <div style="width:34px; height:34px; border-radius:8px; background:rgba(239,68,68,0.15); border:1px solid rgba(239,68,68,0.3); display:flex; align-items:center; justify-content:center; color:#EF4444;">
+                <div style="width:34px; height:34px; border-radius:8px; background:rgba(239,68,68,0.12); border:1px solid rgba(239,68,68,0.25); display:flex; align-items:center; justify-content:center; color:#EF4444;">
                   ${UI_ICONS.alert(18)}
                 </div>
                 <div>
-                  <h3 class="card__title" style="margin:0; font-size:1.02rem; color:#F8FAFC;">رادار التنبؤ بالغياب والانسحاب (Retention & Risk Radar)</h3>
-                  <p style="font-size:0.76rem; color:#94A3B8; margin:2px 0 0 0;">رصد استباقي للطلاب المعرضين للانقطاع لتمكين الإدارة من التدخل الودي وإنقاذ الاشتراكات.</p>
+                  <h3 class="card__title" style="margin:0; font-size:1.02rem; color:#F8FAFC;">متابعة انتظام واشتراكات التلاميذ</h3>
+                  <p style="font-size:0.76rem; color:#94A3B8; margin:2px 0 0 0;">تنبيهات استباقية بالطلاب المتأخرين عن تجديد الاشتراك أو الغائبين لمتابعتهم.</p>
                 </div>
               </div>
               <div style="display:flex; align-items:center; gap:8px;">
-                ${highRiskCount > 0 ? `<span class="risk-pill-high">${UI_ICONS.dot('#EF4444')} ${highRiskCount} خطر مرتفع</span>` : ''}
-                ${medRiskCount > 0 ? `<span class="risk-pill-medium">${UI_ICONS.dot('#F59E0B')} ${medRiskCount} متابعة وتدارك</span>` : ''}
+                ${highRiskCount > 0 ? `<span class="risk-pill-high">${UI_ICONS.dot('#EF4444')} ${highRiskCount} متأخر عن التجديد</span>` : ''}
+                ${medRiskCount > 0 ? `<span class="risk-pill-medium">${UI_ICONS.dot('#F59E0B')} ${medRiskCount} تنبيه غياب</span>` : ''}
                 <button class="btn btn--outline btn--small" style="font-size:0.75rem;" onclick="document.querySelector('[data-view=\\'students\\']').click(); document.getElementById('studentSubFilter').value = 'risk_high'; renderStudents();">
                   عرض كل الحالات
                 </button>
@@ -863,7 +857,7 @@ document.addEventListener('DOMContentLoaded', () => {
               return `
                 <div style="display:flex; align-items:center; justify-content:space-between; padding:10px 14px; background:rgba(255,255,255,0.03); border:1px solid var(--color-border); border-radius:8px; gap:12px;">
                   <div style="display:flex; align-items:center; gap:12px;">
-                    <div style="width:36px; height:36px; border-radius:8px; background:rgba(56,189,248,0.12); color:#38BDF8; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:0.8rem; font-family:monospace;">
+                    <div style="width:36px; height:36px; border-radius:8px; background:rgba(2, 132, 199, 0.12); color:#0284C7; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:0.8rem; font-family:monospace;">
                       ${sch.startTime || '08:00'}
                     </div>
                     <div>
@@ -904,7 +898,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <span class="capacity-stat"><strong>${enrolled}</strong> / ${max} تلميذ (${pct}%)</span>
               </div>
               <div class="capacity-track">
-                <div class="capacity-fill" style="width: ${pct}%; background: ${pct >= 90 ? '#EF4444' : (pct >= 60 ? '#38BDF8' : '#10B981')};"></div>
+                <div class="capacity-fill" style="width: ${pct}%; background: ${pct >= 90 ? '#EF4444' : (pct >= 60 ? '#0284C7' : '#10B981')};"></div>
               </div>
             </div>
           `;
@@ -1171,7 +1165,7 @@ document.addEventListener('DOMContentLoaded', () => {
         scheduledDay: 'السبت',
         scheduledTime: '14:00 - 16:00',
         badgeText: 'جاهز للحصة الأولى',
-        badgeStyle: 'background:rgba(56,189,248,0.15); color:#38BDF8; border:1px solid rgba(56,189,248,0.3);',
+        badgeStyle: 'background:rgba(2, 132, 199, 0.15); color:#0284C7; border:1px solid rgba(2, 132, 199, 0.3);',
         suggestedDate: today,
         allDates: []
       };
@@ -1261,10 +1255,10 @@ document.addEventListener('DOMContentLoaded', () => {
       const remainingDays = 7 - diffDays;
       const makeupNotice = isLastMakeup ? ' (تعويضية)' : '';
       badgeText = `الحصة القادمة: ${nextDayName} ${nextDateStr} (بعد ${remainingDays} ${remainingDays === 1 ? 'يوم' : 'أيام'})${makeupNotice}`;
-      badgeStyle = 'background:rgba(56,189,248,0.12); color:#38BDF8; border:1px solid rgba(56,189,248,0.3);';
+      badgeStyle = 'background:rgba(2, 132, 199, 0.12); color:#0284C7; border:1px solid rgba(2, 132, 199, 0.3);';
     } else {
       badgeText = `الموعد القادم: ${nextDayName} ${nextDateStr} (${scheduledTime})`;
-      badgeStyle = 'background:rgba(56,189,248,0.15); color:#38BDF8; border:1px solid rgba(56,189,248,0.3);';
+      badgeStyle = 'background:rgba(2, 132, 199, 0.15); color:#0284C7; border:1px solid rgba(2, 132, 199, 0.3);';
     }
 
     // Suggested date for recording attendance:
@@ -1618,7 +1612,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (hasDebtStatus) {
         sessionsBadge = `
           <div style="display:flex; flex-direction:column; gap:4px; line-height:1.4;">
-            <div style="color:#38BDF8; font-weight:800; font-size:0.78rem; display:inline-flex; align-items:center; gap:5px;">
+            <div style="color:#0284C7; font-weight:800; font-size:0.78rem; display:inline-flex; align-items:center; gap:5px;">
               ${UI_ICONS.book(13)} درس ${attendedUnpaid} ${attendedUnpaid === 1 ? 'حصة' : (attendedUnpaid === 2 ? 'حصتين' : 'حصص')}
             </div>
             ${heldAbsentCount > 0 ? `
@@ -1717,7 +1711,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <td>
             <span style="font-weight:700; color:#F8FAFC;">${stu.group || 'غير محدد'}</span>
             ${stu.day ? `<div style="font-size:0.75rem; color:#FBBF24; font-weight:700; margin-top:2px; display:inline-flex; align-items:center; gap:4px;">${UI_ICONS.calendar(12)} يوم الدراسة: ${stu.day}</div>` : ''}
-            ${(stu.sessionTime || (stu.startTime ? (stu.startTime + ' - ' + (stu.endTime || '')) : '')) ? `<div style="font-size:0.75rem; color:#38BDF8; font-weight:700; margin-top:1px; display:inline-flex; align-items:center; gap:4px;">${UI_ICONS.clock(12)} ${stu.sessionTime || (stu.startTime + ' - ' + (stu.endTime || ''))}</div>` : ''}
+            ${(stu.sessionTime || (stu.startTime ? (stu.startTime + ' - ' + (stu.endTime || '')) : '')) ? `<div style="font-size:0.75rem; color:#0284C7; font-weight:700; margin-top:1px; display:inline-flex; align-items:center; gap:4px;">${UI_ICONS.clock(12)} ${stu.sessionTime || (stu.startTime + ' - ' + (stu.endTime || ''))}</div>` : ''}
             <small style="color:var(--text-muted); display:block; margin-top:1px;">${stu.level || ''}</small>
           </td>
           <td>
@@ -1731,10 +1725,10 @@ document.addEventListener('DOMContentLoaded', () => {
           <td style="text-align: center;">
             <div style="display:inline-flex; gap:4px; flex-wrap:nowrap;">
               <button class="btn btn--outline" style="padding: 4px 8px; font-size: 0.75rem; display:inline-flex; align-items:center; gap:4px;" title="الملف الشامل" onclick="openStudentProfile('${stu.id}')">${UI_ICONS.file(12)} الملف</button>
-              <button class="btn btn--outline btn--small" style="padding: 4px 7px; font-size: 0.75rem; border-color:rgba(2,132,199,0.3); color:#38BDF8; display:inline-flex; align-items:center; gap:4px;" title="نقل التلميذ من فوج إلى فوج آخر" onclick="openTransferGroupModal('${stu.id}')">${UI_ICONS.refresh(12)} نقل</button>
+              <button class="btn btn--outline btn--small" style="padding: 4px 7px; font-size: 0.75rem; border-color:rgba(2,132,199,0.3); color:#0284C7; display:inline-flex; align-items:center; gap:4px;" title="نقل التلميذ من فوج إلى فوج آخر" onclick="openTransferGroupModal('${stu.id}')">${UI_ICONS.refresh(12)} نقل</button>
               <button class="btn btn--outline btn--small" style="padding: 4px 7px; font-size: 0.75rem; border-color:rgba(16,185,129,0.35); color:#10B981; display:inline-flex; align-items:center; gap:4px;" title="التقرير البيداغوجي والتقييم الشهري" onclick="openPedagogicalReportModal('${stu.id}')">${UI_ICONS.chart(12)} تقييم</button>
               <button class="btn btn--outline btn--small" style="padding: 4px 7px; font-size: 0.75rem; color:#F59E0B; border-color:rgba(245,158,11,0.35); display:inline-flex; align-items:center; gap:4px;" title="تعديل بيانات التلميذ" onclick="openEditStudentModal('${stu.id}')">${UI_ICONS.edit(12)} تعديل</button>
-              <button class="btn btn--outline btn--small" style="padding: 4px 7px; font-size: 0.75rem; border-color:rgba(2,132,199,0.3); color:#38BDF8; display:inline-flex; align-items:center; gap:4px;" title="بطاقة الطالب الذكية (CR80)" onclick="openStudentIdCard('${stu.id}')">${UI_ICONS.idCard(12)} بطاقة</button>
+              <button class="btn btn--outline btn--small" style="padding: 4px 7px; font-size: 0.75rem; border-color:rgba(2,132,199,0.3); color:#0284C7; display:inline-flex; align-items:center; gap:4px;" title="بطاقة الطالب الذكية (CR80)" onclick="openStudentIdCard('${stu.id}')">${UI_ICONS.idCard(12)} بطاقة</button>
               <button class="btn btn--small" style="padding: 4px 8px; font-size: 0.75rem; background:#25D366; color:#fff; display:inline-flex; align-items:center; gap:4px;" title="إشعار واتساب للولي" onclick="openWhatsAppDispatchModal('${stu.id}')">${UI_ICONS.whatsapp(12)} واتساب</button>
               <button class="btn btn--primary" style="padding: 4px 8px; font-size: 0.75rem; display:inline-flex; align-items:center; gap:4px;" title="تسجيل دفعة" onclick="openRecordPaymentModal('${stu.id}')">${UI_ICONS.receipt(12)} وصل</button>
               <button class="btn-icon" style="width:26px; height:26px; border:none; color:#ef4444; display:inline-flex; align-items:center; justify-content:center;" title="حذف" onclick="deleteStudent('${stu.id}')">${UI_ICONS.trash(13)}</button>
@@ -2068,7 +2062,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let matchingPillsHtml = '';
     if (matchingTimeGroups.length > 1) {
       matchingPillsHtml = `
-        <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-top:6px; padding-top:6px; border-top:1px dashed rgba(56,189,248,0.25); width:100%;">
+        <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-top:6px; padding-top:6px; border-top:1px dashed rgba(2, 132, 199, 0.25); width:100%;">
           <span style="font-size:0.75rem; color:#94A3B8; font-weight:700;">أفواج أخرى في نفس التوقيت:</span>
           ${matchingTimeGroups.map(mg => {
             const isActive = (mg.name === selectedGroup);
@@ -2328,7 +2322,7 @@ document.addEventListener('DOMContentLoaded', () => {
                    إشعار
                 </a>
               ` : ''}
-              <button type="button" class="btn btn--outline btn--small" onclick="openStudentAttendanceTimelineModal('${stu.id}')" title="السجل الزمني لحضور وغياب التلميذ بالتفصيل" style="color:#38BDF8; border-color:rgba(56,189,248,0.3); display:inline-flex; align-items:center; gap:4px;">
+              <button type="button" class="btn btn--outline btn--small" onclick="openStudentAttendanceTimelineModal('${stu.id}')" title="السجل الزمني لحضور وغياب التلميذ بالتفصيل" style="color:#0284C7; border-color:rgba(2, 132, 199, 0.3); display:inline-flex; align-items:center; gap:4px;">
                  ${UI_ICONS.calendar(11)} السجل
               </button>
               <button type="button" class="btn btn--outline btn--small" onclick="openStudentProfile('${stu.id}')" title="الملف الشامل">
@@ -2674,31 +2668,43 @@ document.addEventListener('DOMContentLoaded', () => {
     if (statsGrid) {
       statsGrid.innerHTML = `
         <div class="stat-card">
-          <div class="stat-card__icon" style="color:#10B981;">${UI_ICONS.money(24)}</div>
-          <div class="stat-card__info">
+          <div class="stat-card__top">
             <span class="stat-card__title">إجمالي المداخيل المحصلة</span>
-            <span class="stat-card__value" style="color:#10b981;">${totalCollected.toLocaleString()} دج</span>
+            <div class="stat-card__icon">${UI_ICONS.money(18)}</div>
+          </div>
+          <div class="stat-card__value">${totalCollected.toLocaleString()} دج</div>
+          <div class="stat-card__footer">
+            <span class="trend-badge trend-badge--positive">تم استلامها</span>
           </div>
         </div>
         <div class="stat-card">
-          <div class="stat-card__icon" style="color:#EF4444;">${UI_ICONS.hourglass(24)}</div>
-          <div class="stat-card__info">
+          <div class="stat-card__top">
             <span class="stat-card__title">المبالغ المتبقية / الديون</span>
-            <span class="stat-card__value" style="color:#ef4444;">${totalDue.toLocaleString()} دج</span>
+            <div class="stat-card__icon">${UI_ICONS.hourglass(18)}</div>
+          </div>
+          <div class="stat-card__value">${totalDue.toLocaleString()} دج</div>
+          <div class="stat-card__footer">
+            <span class="trend-badge ${totalDue > 0 ? 'trend-badge--pending' : 'trend-badge--positive'}">${totalDue > 0 ? 'مستحقات قيد المتابعة' : 'لا توجد ديون'}</span>
           </div>
         </div>
         <div class="stat-card">
-          <div class="stat-card__icon" style="color:#38BDF8;">${UI_ICONS.receipt(24)}</div>
-          <div class="stat-card__info">
+          <div class="stat-card__top">
             <span class="stat-card__title">إجمالي الوصولات الصادرة</span>
-            <span class="stat-card__value">${activeReceipts} وصل</span>
+            <div class="stat-card__icon">${UI_ICONS.receipt(18)}</div>
+          </div>
+          <div class="stat-card__value">${activeReceipts}</div>
+          <div class="stat-card__footer">
+            <span class="trend-badge trend-badge--neutral">وصل موثق</span>
           </div>
         </div>
         <div class="stat-card">
-          <div class="stat-card__icon" style="color:#818CF8;">${UI_ICONS.chart(24)}</div>
-          <div class="stat-card__info">
+          <div class="stat-card__top">
             <span class="stat-card__title">نسبة انتظام الاشتراكات</span>
-            <span class="stat-card__value" style="color:var(--color-primary);">${paidRate}%</span>
+            <div class="stat-card__icon">${UI_ICONS.chart(18)}</div>
+          </div>
+          <div class="stat-card__value">${paidRate}%</div>
+          <div class="stat-card__footer">
+            <span class="trend-badge ${paidRate >= 80 ? 'trend-badge--positive' : 'trend-badge--pending'}">انتظام الدفع</span>
           </div>
         </div>
       `;
@@ -3586,7 +3592,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (att.status === 'absent') {
         const isHeld = (att.deductSession === false || att.freezeSession);
         if (isHeld) {
-          coverageBadge = `<span class="coverage-neutral" style="background:rgba(56,189,248,0.12); color:#38BDF8; border:1px solid rgba(56,189,248,0.3); font-weight:700; padding:2px 7px; border-radius:4px; display:inline-flex; align-items:center; gap:4px;">${UI_ICONS.lock(10)} حصة محبوسة (غياب معفى)</span>`;
+          coverageBadge = `<span class="coverage-neutral" style="background:rgba(2, 132, 199, 0.12); color:#0284C7; border:1px solid rgba(2, 132, 199, 0.3); font-weight:700; padding:2px 7px; border-radius:4px; display:inline-flex; align-items:center; gap:4px;">${UI_ICONS.lock(10)} حصة محبوسة (غياب معفى)</span>`;
         } else {
           coverageBadge = `<span class="coverage-debt" style="background:rgba(239,68,68,0.15); color:#EF4444; border:1px solid rgba(239,68,68,0.3); font-weight:700; padding:2px 7px; border-radius:4px; display:inline-flex; align-items:center; gap:4px;">${UI_ICONS.scissors(10)} غياب مخصوم من الرصيد</span>`;
         }
@@ -3632,7 +3638,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <div class="dossier-title-box">
             <div class="dossier-name">${stu.name}</div>
             <div class="dossier-badges-row">
-              <span class="dossier-tag">ID: <code style="font-family:var(--font-mono); color:#38BDF8;">${stu.id}</code></span>
+              <span class="dossier-tag">ID: <code style="font-family:var(--font-mono); color:#0284C7;">${stu.id}</code></span>
               <span class="dossier-tag">الفوج: <strong>${stu.group || 'غير محدد'}</strong></span>
               ${stu.day ? `<span class="dossier-tag dossier-tag--gold">${UI_ICONS.calendar(12)} يوم الدراسة: ${stu.day}</span>` : ''}
               ${(stu.sessionTime || (stu.startTime ? (stu.startTime + ' - ' + (stu.endTime || '')) : '')) ? `<span class="dossier-tag dossier-tag--accent">${UI_ICONS.clock(12)} التوقيت: ${stu.sessionTime || (stu.startTime + ' - ' + (stu.endTime || ''))}</span>` : ''}
@@ -3669,7 +3675,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         <div class="dossier-kpi-card">
           <div class="dossier-kpi-lbl">الحصص الفعلية والتغطية</div>
-          <div class="dossier-kpi-val" style="color:#38BDF8;">
+          <div class="dossier-kpi-val" style="color:#0284C7;">
             ${attendedCount} <span style="font-size:0.75rem; font-weight:600; color:#94A3B8;">حصص مدروسة فعلياً</span>
           </div>
           <div class="dossier-kpi-sub">${coveredAttendedCount} مغطاة • ${heldAbsentCount > 0 ? `${heldAbsentCount} محبوسة (معفية) • ` : ''}${hasDebtStatus ? `${unpaidDebtSessions} غير مسددة (دين)` : 'لا توجد ديون معلقة'}</div>
@@ -3903,7 +3909,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <div class="dossier-info-card">
             <div class="dossier-info-lbl">رقم هاتف الولي</div>
             <div class="dossier-info-val" style="display:flex; align-items:center; justify-content:space-between;">
-              <a href="tel:${stu.parentPhone}" dir="ltr" style="color:#38BDF8; font-family:var(--font-mono);">${stu.parentPhone || '—'}</a>
+              <a href="tel:${stu.parentPhone}" dir="ltr" style="color:#0284C7; font-family:var(--font-mono);">${stu.parentPhone || '—'}</a>
               ${stu.parentPhone ? `
                 <a href="https://wa.me/${stu.parentPhone.replace(/\D/g, '').replace(/^0/, '213')}" target="_blank" class="btn btn--outline btn--small" style="color:#25D366; border-color:rgba(37,211,102,0.3); padding:2px 8px; font-size:0.72rem;">
                   واتساب
@@ -3956,7 +3962,7 @@ document.addEventListener('DOMContentLoaded', () => {
               <span style="color:#22C55E;">${UI_ICONS.whatsapp(18)}</span>
               <div>
                 <div style="font-size:0.88rem; font-weight:800; color:#F8FAFC;">إشعار ومراسلة ولي أمر التلميذ عبر واتساب</div>
-                <div style="font-size:0.75rem; color:#94A3B8;">الولي: <strong>${stu.parentName || 'غير مسجل'}</strong> • الهاتف: <strong dir="ltr" style="font-family:var(--font-mono); color:#38BDF8;">${stu.parentPhone || 'غير مسجل'}</strong></div>
+                <div style="font-size:0.75rem; color:#94A3B8;">الولي: <strong>${stu.parentName || 'غير مسجل'}</strong> • الهاتف: <strong dir="ltr" style="font-family:var(--font-mono); color:#0284C7;">${stu.parentPhone || 'غير مسجل'}</strong></div>
               </div>
             </div>
             ${stu.parentPhone ? `
@@ -3991,7 +3997,7 @@ document.addEventListener('DOMContentLoaded', () => {
           </div>
 
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-            <button type="button" class="btn btn--outline btn--small" onclick="closeStudentProfileModal(); openWhatsAppDispatchModal('${stu.id}')" style="color:#38BDF8; border-color:rgba(56,189,248,0.35);">
+            <button type="button" class="btn btn--outline btn--small" onclick="closeStudentProfileModal(); openWhatsAppDispatchModal('${stu.id}')" style="color:#0284C7; border-color:rgba(2, 132, 199, 0.35);">
               ${UI_ICONS.bot(12)} فتح نافذة بوت واتساب الشاملة
             </button>
             <div style="display:flex; gap:8px;">
@@ -4007,7 +4013,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <div class="dossier-footer-actions">
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button type="button" class="btn btn--outline" onclick="closeStudentProfileModal()">إغلاق</button>
-          <button type="button" class="btn btn--outline" style="color:#38BDF8; display:inline-flex; align-items:center; gap:4px;" onclick="closeStudentProfileModal(); openTransferGroupModal('${stu.id}');">${UI_ICONS.refresh(12)} نقل الفوج</button>
+          <button type="button" class="btn btn--outline" style="color:#0284C7; display:inline-flex; align-items:center; gap:4px;" onclick="closeStudentProfileModal(); openTransferGroupModal('${stu.id}');">${UI_ICONS.refresh(12)} نقل الفوج</button>
           <button type="button" class="btn btn--outline" style="color:#F59E0B; display:inline-flex; align-items:center; gap:4px;" onclick="closeStudentProfileModal(); openEditStudentModal('${stu.id}');">${UI_ICONS.edit(12)} تعديل البيانات</button>
           <button type="button" class="btn btn--outline" style="display:inline-flex; align-items:center; gap:4px;" onclick="closeStudentProfileModal(); openStudentIdCard('${stu.id}');">${UI_ICONS.idCard(12)} بطاقة التلميذ</button>
           <button type="button" class="btn btn--outline" style="color:#25D366; border-color:rgba(37,211,102,0.3); display:inline-flex; align-items:center; gap:4px;" onclick="closeStudentProfileModal(); openWhatsAppDispatchModal('${stu.id}');">${UI_ICONS.whatsapp(12)} واتساب الولي</button>
@@ -4642,7 +4648,7 @@ document.addEventListener('DOMContentLoaded', () => {
     return `
       <div class="cr80-print-card" style="width:85.6mm; height:54mm; background:linear-gradient(135deg, #F0F9FF 0%, #E0F2FE 45%, #BAE6FD 100%); color:#0F172A; border:0.4mm solid #7DD3FC; border-radius:3.5mm; overflow:hidden; display:flex; flex-direction:column; justify-content:space-between; padding:3.5mm 4.5mm; box-sizing:border-box; position:relative; -webkit-print-color-adjust:exact; print-color-adjust:exact; font-family:'Cairo', system-ui, sans-serif;">
         <!-- Top Accent Bar -->
-        <div style="position:absolute; top:0; left:0; right:0; height:1mm; background:linear-gradient(90deg, #0284C7 0%, #0EA5E9 50%, #38BDF8 100%);"></div>
+        <div style="position:absolute; top:0; left:0; right:0; height:1mm; background:linear-gradient(90deg, #0284C7 0%, #0EA5E9 50%, #0284C7 100%);"></div>
 
         <!-- Header Ribbon -->
         <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:0.3mm solid #BAE6FD; padding-bottom:1.8mm; margin-top:0.5mm;">
@@ -4660,7 +4666,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <div style="display:flex; justify-content:space-between; align-items:center; gap:2.5mm; margin:1.2mm 0;">
           <!-- Avatar / Initials & Info -->
           <div style="display:flex; align-items:center; gap:2.5mm; flex:1; min-width:0;">
-            <div style="width:14.5mm; height:16.5mm; background:linear-gradient(145deg, #0284C7 0%, #38BDF8 100%); border:0.4mm solid #FFFFFF; box-shadow:0 1.5mm 3mm rgba(2,132,199,0.25); border-radius:1.8mm; display:flex; align-items:center; justify-content:center; font-size:17pt; font-weight:900; color:#FFFFFF; flex-shrink:0;">
+            <div style="width:14.5mm; height:16.5mm; background:linear-gradient(145deg, #0284C7 0%, #0284C7 100%); border:0.4mm solid #FFFFFF; box-shadow:0 1.5mm 3mm rgba(2,132,199,0.25); border-radius:1.8mm; display:flex; align-items:center; justify-content:center; font-size:17pt; font-weight:900; color:#FFFFFF; flex-shrink:0;">
               ${stu.name ? stu.name.trim().charAt(0) : 'ط'}
             </div>
             <div style="min-width:0; flex:1; line-height:1.35;">
@@ -4822,7 +4828,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     infoEl.innerHTML = `
       <div style="display:flex; justify-content:space-between; align-items:center;">
-        <span>الطلاب المسجلون بالفوج: <strong style="color:#38BDF8; font-size:1rem;">${students.length}</strong></span>
+        <span>الطلاب المسجلون بالفوج: <strong style="color:#0284C7; font-size:1rem;">${students.length}</strong></span>
         <span>عدد صفحات A4: <strong style="color:#10B981;">${pagesCount} صفحة</strong></span>
       </div>
     `;
@@ -5147,7 +5153,7 @@ document.addEventListener('DOMContentLoaded', () => {
         html += `
           <div class="cmd-item ${itemIndex === cmdPaletteActiveIndex ? 'active' : ''}" onclick="executeCommandPaletteActionByIndex(${itemIndex})">
             <div class="cmd-item-left">
-              <div class="cmd-item-icon" style="color:#38BDF8;">
+              <div class="cmd-item-icon" style="color:#0284C7;">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M3 7v14"/><path d="M21 7v14"/><path d="M7 21V11a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v10"/><path d="M12 14v1"/></svg>
               </div>
               <div>
@@ -5522,7 +5528,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <div style="color:#F1F5F9; font-weight:600;">${reg.parentName}</div>
           </td>
           <td>
-            <a href="tel:${reg.parentPhone}" dir="ltr" style="color:#38BDF8; font-family:monospace; font-weight:600; font-size:0.84rem;">${reg.parentPhone}</a>
+            <a href="tel:${reg.parentPhone}" dir="ltr" style="color:#0284C7; font-family:monospace; font-weight:600; font-size:0.84rem;">${reg.parentPhone}</a>
           </td>
           <td>
             <span style="font-size:0.78rem; color:var(--color-text-muted); font-family:monospace;">${reg.date || 'اليوم'}</span>
@@ -5799,7 +5805,7 @@ document.addEventListener('DOMContentLoaded', () => {
               <div style="background:rgba(255,255,255,0.02); border:1px solid var(--color-border); border-radius:var(--radius-sm); padding:8px 10px; margin-bottom:10px; font-size:0.78rem;">
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
                   <span style="color:var(--color-text-muted);">${UI_ICONS.calendar(12)} موعد الحصة القادمة:</span>
-                  <strong style="color:#38BDF8; font-weight:700; font-size:0.84rem;">${cycle.nextDayName} ${cycle.nextSessionDate || '—'}</strong>
+                  <strong style="color:#0284C7; font-weight:700; font-size:0.84rem;">${cycle.nextDayName} ${cycle.nextSessionDate || '—'}</strong>
                 </div>
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
                   <span style="color:var(--color-text-muted);">${UI_ICONS.clock(12)} آخر حصة مسجلة:</span>
@@ -5819,7 +5825,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <span style="font-size:0.78rem; color:var(--color-text-muted);">الطلاب: <strong style="color:var(--color-text);">${studentCount} / ${g.maxStudents || 12}</strong></span>
             <div style="display:inline-flex; gap:6px; flex-wrap:wrap;">
               <button type="button" class="btn btn--primary btn--small" style="font-size:0.75rem; padding:5px 10px; background:#0284C7; border-color:#0284C7; font-weight:700;" onclick="openGroupDossierModal('${encodeURIComponent(g.name)}')">${UI_ICONS.file(12)} ملف الفوج</button>
-              <button type="button" class="btn btn--outline btn--small" style="font-size:0.75rem; padding:5px 10px; color:#38BDF8; border-color:rgba(56,189,248,0.4); font-weight:700;" onclick="openLessonsForGroup('${encodeURIComponent(g.name)}')">${UI_ICONS.book(12)} دفتر الدروس</button>
+              <button type="button" class="btn btn--outline btn--small" style="font-size:0.75rem; padding:5px 10px; color:#0284C7; border-color:rgba(2, 132, 199, 0.4); font-weight:700;" onclick="openLessonsForGroup('${encodeURIComponent(g.name)}')">${UI_ICONS.book(12)} دفتر الدروس</button>
               <button type="button" class="btn btn--primary btn--small" style="font-size:0.75rem; padding:5px 10px;" onclick="openQuickGroupAttendanceModal('${encodeURIComponent(g.name)}')">تسجيل الحضور</button>
               <button type="button" class="btn btn--outline btn--small" style="font-size:0.75rem; padding:5px 10px; color:#A855F7; border-color:rgba(168,85,247,0.4); background:rgba(168,85,247,0.08); font-weight:700;" onclick="openGroupMakeupSessionModal('${encodeURIComponent(g.name)}')">${UI_ICONS.plus(12)} حصة تعويضية</button>
               <button type="button" class="btn btn--outline btn--small" style="font-size:0.75rem; padding:5px 10px; color:#F59E0B; border-color:rgba(245,158,11,0.4);" onclick="openEditGroupModal('${g.id}')">${UI_ICONS.edit(12)} تعديل الفوج</button>
@@ -6560,7 +6566,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const mName = getArabicMonthYearName(m);
         return `
           <button type="button" class="btn btn--small" onclick="setDossierMatrixMonth('${m}')"
-            style="${isActive ? 'background:#0284C7; color:#fff; font-weight:800; border:1px solid #38BDF8; box-shadow:0 0 10px rgba(2,132,199,0.35);' : 'background:rgba(255,255,255,0.05); color:#94A3B8; border:1px solid var(--color-border); font-weight:600;'} padding:5px 12px; font-size:0.78rem; border-radius:6px; cursor:pointer; display:inline-flex; align-items:center; gap:5px; transition:all 0.15s ease;">
+            style="${isActive ? 'background:#0284C7; color:#fff; font-weight:800; border:1px solid #0284C7; box-shadow:0 0 10px rgba(2,132,199,0.35);' : 'background:rgba(255,255,255,0.05); color:#94A3B8; border:1px solid var(--color-border); font-weight:600;'} padding:5px 12px; font-size:0.78rem; border-radius:6px; cursor:pointer; display:inline-flex; align-items:center; gap:5px; transition:all 0.15s ease;">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" x2="10"/></svg>
             <span>${mName}</span>
             <span style="opacity:0.75; font-size:0.7rem;">(${mCount} حصص)</span>
@@ -6576,7 +6582,7 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
         ${monthButtonsHtml}
         <button type="button" class="btn btn--small" onclick="setDossierMatrixMonth('all')"
-          style="${allIsActive ? 'background:#0284C7; color:#fff; font-weight:800; border:1px solid #38BDF8; box-shadow:0 0 10px rgba(2,132,199,0.35);' : 'background:rgba(255,255,255,0.05); color:#94A3B8; border:1px solid var(--color-border); font-weight:600;'} padding:5px 12px; font-size:0.78rem; border-radius:6px; cursor:pointer; display:inline-flex; align-items:center; gap:5px; transition:all 0.15s ease;">
+          style="${allIsActive ? 'background:#0284C7; color:#fff; font-weight:800; border:1px solid #0284C7; box-shadow:0 0 10px rgba(2,132,199,0.35);' : 'background:rgba(255,255,255,0.05); color:#94A3B8; border:1px solid var(--color-border); font-weight:600;'} padding:5px 12px; font-size:0.78rem; border-radius:6px; cursor:pointer; display:inline-flex; align-items:center; gap:5px; transition:all 0.15s ease;">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
           <span>كل الأشهر</span>
           <span style="opacity:0.75; font-size:0.7rem;">(${dates.length} حصة)</span>
@@ -6593,7 +6599,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const overallIdx = dates.indexOf(d) + 1;
       return `
         <th style="min-width: 78px; text-align: center; padding: 6px 6px; border-left: 1px solid rgba(255,255,255,0.06);">
-          <div style="font-weight: 800; color: ${isMakeup ? '#F59E0B' : '#38BDF8'}; font-size: 0.78rem;">حصة ${idx + 1}</div>
+          <div style="font-weight: 800; color: ${isMakeup ? '#F59E0B' : '#0284C7'}; font-size: 0.78rem;">حصة ${idx + 1}</div>
           ${currentMonth !== 'all' ? `<div style="font-size:0.65rem; color:#64748B;">(رقم ${overallIdx})</div>` : ''}
           <div style="font-size: 0.70rem; color: #E2E8F0; font-family: monospace; font-weight:700; margin-top: 2px;">${d.slice(5)}</div>
           <div style="font-size: 0.68rem; color: #94A3B8;">${dayName}</div>
@@ -6998,20 +7004,20 @@ document.addEventListener('DOMContentLoaded', () => {
         <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--color-border); border-radius: 10px; padding: 14px 16px; transition: border-color 0.2s ease;">
           <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
             <div style="display: flex; align-items: center; gap: 10px;">
-              <div style="width: 32px; height: 32px; border-radius: 8px; background: ${isMakeup ? 'rgba(245,158,11,0.15)' : 'rgba(56,189,248,0.15)'}; color: ${isMakeup ? '#F59E0B' : '#38BDF8'}; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.85rem;">
+              <div style="width: 32px; height: 32px; border-radius: 8px; background: ${isMakeup ? 'rgba(245,158,11,0.15)' : 'rgba(2, 132, 199, 0.15)'}; color: ${isMakeup ? '#F59E0B' : '#0284C7'}; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.85rem;">
                 #${sessionIndex}
               </div>
               <div>
                 <strong style="font-size: 0.95rem; color: #fff;">${dayName} ${d}</strong>
                 <span style="font-size: 0.76rem; color: #94A3B8; margin-right: 8px;">(توقيت: ${sessionTime})</span>
-                ${isMakeup ? '<span style="font-size:0.7rem; background:rgba(245,158,11,0.2); color:#F59E0B; border:1px solid rgba(245,158,11,0.4); padding:1px 6px; border-radius:4px; font-weight:700;">حصة تعويضية</span>' : '<span style="font-size:0.7rem; background:rgba(56,189,248,0.15); color:#38BDF8; border:1px solid rgba(56,189,248,0.3); padding:1px 6px; border-radius:4px; font-weight:700;">حصة عادية</span>'}
+                ${isMakeup ? '<span style="font-size:0.7rem; background:rgba(245,158,11,0.2); color:#F59E0B; border:1px solid rgba(245,158,11,0.4); padding:1px 6px; border-radius:4px; font-weight:700;">حصة تعويضية</span>' : '<span style="font-size:0.7rem; background:rgba(2, 132, 199, 0.15); color:#0284C7; border:1px solid rgba(2, 132, 199, 0.3); padding:1px 6px; border-radius:4px; font-weight:700;">حصة عادية</span>'}
               </div>
             </div>
             <div style="display: flex; align-items: center; gap: 8px;">
               <span style="font-size: 0.82rem; font-weight: 800; color: ${rateCol}; background: rgba(255,255,255,0.04); padding: 4px 8px; border-radius: 6px;">
                 نسبة الحضور: ${rate}% (${presentList.length + lateList.length}/${totalRecorded})
               </span>
-              <button type="button" class="btn btn--outline btn--small" style="padding: 4px 8px; font-size: 0.74rem; color: #38BDF8; border-color: rgba(56,189,248,0.3);" onclick="jumpToAttendanceSessionDate('${encodeURIComponent(groupName)}', '${d}')">
+              <button type="button" class="btn btn--outline btn--small" style="padding: 4px 8px; font-size: 0.74rem; color: #0284C7; border-color: rgba(2, 132, 199, 0.3);" onclick="jumpToAttendanceSessionDate('${encodeURIComponent(groupName)}', '${d}')">
                 مراجعة وتعديل الحصة ↗
               </button>
             </div>
@@ -7126,7 +7132,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <!-- Card Header -->
           <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
             <div style="display:flex; align-items:center; gap:10px;">
-              <div style="width:36px; height:36px; border-radius:8px; background:rgba(2,132,199,0.15); color:#38BDF8; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:0.9rem; border:1px solid rgba(2,132,199,0.3);">
+              <div style="width:36px; height:36px; border-radius:8px; background:rgba(2,132,199,0.15); color:#0284C7; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:0.9rem; border:1px solid rgba(2,132,199,0.3);">
                 #${lesson.sessionNumber || '—'}
               </div>
               <div>
@@ -7135,7 +7141,7 @@ document.addEventListener('DOMContentLoaded', () => {
                   <span class="status-pill status-pill--active" style="font-size:0.7rem; padding:2px 8px;">حصة #${lesson.sessionNumber || '—'}</span>
                 </div>
                 <div style="display:flex; align-items:center; gap:12px; font-size:0.75rem; color:#94A3B8; margin-top:3px; flex-wrap:wrap;">
-                  <span style="display:inline-flex; align-items:center; gap:4px; font-family:monospace; color:#38BDF8;">
+                  <span style="display:inline-flex; align-items:center; gap:4px; font-family:monospace; color:#0284C7;">
                     ${UI_ICONS.calendar(12)} ${lesson.date} (${dayName})
                   </span>
                   ${lesson.educatorName ? `
@@ -7158,7 +7164,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 ${UI_ICONS.whatsapp(13)}
                 إرسال للأولياء
               </button>
-              <button type="button" class="btn btn--outline btn--small" style="padding:4px 8px; font-size:0.74rem; color:#38BDF8; border-color:rgba(56,189,248,0.3);" onclick="openEditGroupLessonModal('${lesson.id}')" title="تعديل تفاصيل الدرس">
+              <button type="button" class="btn btn--outline btn--small" style="padding:4px 8px; font-size:0.74rem; color:#0284C7; border-color:rgba(2, 132, 199, 0.3);" onclick="openEditGroupLessonModal('${lesson.id}')" title="تعديل تفاصيل الدرس">
                 ${UI_ICONS.edit(12)}
               </button>
               <button type="button" class="btn btn--outline btn--small" style="padding:4px 8px; font-size:0.74rem; color:#EF4444; border-color:rgba(239,68,68,0.3);" onclick="deleteGroupLesson('${lesson.id}')" title="حذف الدرس من السجل">
@@ -7170,7 +7176,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <!-- Lesson Summary Content -->
           ${lesson.summary ? `
             <div style="background:rgba(0,0,0,0.22); border-radius:8px; padding:10px 12px; margin-bottom:8px; border:1px solid rgba(255,255,255,0.04);">
-              <div style="font-size:0.75rem; font-weight:700; color:#38BDF8; margin-bottom:4px; display:flex; align-items:center; gap:5px;">
+              <div style="font-size:0.75rem; font-weight:700; color:#0284C7; margin-bottom:4px; display:flex; align-items:center; gap:5px;">
                 ${UI_ICONS.book(12)} المحاور التطبيقية وما تم إنجازه في الورشة:
               </div>
               <div style="font-size:0.8rem; color:#E2E8F0; line-height:1.55; white-space:pre-wrap;">${escapeHtml(lesson.summary)}</div>
@@ -7554,7 +7560,7 @@ ${lesson.summary ? `🛠️ المحاور المنجزة: ${lesson.summary}\n` 
             <tr id="broadcastRow_${stu.id}">
               <td style="font-weight:700; color:#fff;">${stu.name}</td>
               <td style="color:#94A3B8;">${stu.parentName || 'ولي الأمر'}</td>
-              <td><span dir="ltr" style="font-family:monospace; color:${hasPhone ? '#38BDF8' : '#EF4444'}; font-size:0.75rem;">${rawPhone || 'غير مسجل'}</span></td>
+              <td><span dir="ltr" style="font-family:monospace; color:${hasPhone ? '#0284C7' : '#EF4444'}; font-size:0.75rem;">${rawPhone || 'غير مسجل'}</span></td>
               <td style="text-align:center;" id="broadcastStatus_${stu.id}">
                 ${hasPhone 
                   ? `<span class="status-pill status-pill--neutral" style="font-size:0.7rem; padding:2px 8px;">جاهز للإرسال</span>` 
@@ -7611,7 +7617,7 @@ ${lesson.summary ? `🛠️ المحاور المنجزة: ${lesson.summary}\n` 
 
     const statusCell = document.getElementById(`broadcastStatus_${stu.id}`);
     if (statusCell) {
-      statusCell.innerHTML = `<span style="color:#38BDF8; font-weight:700; font-size:0.72rem;">جاري الإرسال...</span>`;
+      statusCell.innerHTML = `<span style="color:#0284C7; font-weight:700; font-size:0.72rem;">جاري الإرسال...</span>`;
     }
 
     // Attempt direct send via connected WhatsApp bot
@@ -7642,7 +7648,7 @@ ${lesson.summary ? `🛠️ المحاور المنجزة: ${lesson.summary}\n` 
     }
 
     if (statusCell) {
-      statusCell.innerHTML = `<span style="color:#38BDF8; font-weight:700; font-size:0.72rem;">تم فتح نافذة واتساب</span>`;
+      statusCell.innerHTML = `<span style="color:#0284C7; font-weight:700; font-size:0.72rem;">تم فتح نافذة واتساب</span>`;
     }
   };
 
@@ -7795,9 +7801,9 @@ ${lesson.summary ? `🛠️ المحاور المنجزة: ${lesson.summary}\n` 
     if (kpiEl) {
       const latest = groupLessons[0];
       kpiEl.innerHTML = `
-        <div style="background:rgba(56,189,248,0.08); border:1px solid rgba(56,189,248,0.25); border-radius:8px; padding:10px 14px;">
+        <div style="background:rgba(2, 132, 199, 0.08); border:1px solid rgba(2, 132, 199, 0.25); border-radius:8px; padding:10px 14px;">
           <span style="font-size:0.72rem; color:#94A3B8; display:block;">إجمالي الدروس المنجزة</span>
-          <strong style="font-size:1.3rem; color:#38BDF8; display:block; margin-top:4px;">${groupLessons.length} حصص</strong>
+          <strong style="font-size:1.3rem; color:#0284C7; display:block; margin-top:4px;">${groupLessons.length} حصص</strong>
         </div>
         <div style="background:rgba(16,185,129,0.08); border:1px solid rgba(16,185,129,0.25); border-radius:8px; padding:10px 14px;">
           <span style="font-size:0.72rem; color:#94A3B8; display:block;">آخر درس تم تقديمه</span>
@@ -7839,7 +7845,7 @@ ${lesson.summary ? `🛠️ المحاور المنجزة: ${lesson.summary}\n` 
           <!-- Card Header -->
           <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
             <div style="display:flex; align-items:center; gap:12px;">
-              <div style="width:40px; height:40px; border-radius:8px; background:rgba(2,132,199,0.15); color:#38BDF8; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:1rem; border:1px solid rgba(2,132,199,0.3);">
+              <div style="width:40px; height:40px; border-radius:8px; background:rgba(2,132,199,0.15); color:#0284C7; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:1rem; border:1px solid rgba(2,132,199,0.3);">
                 #${lesson.sessionNumber || '—'}
               </div>
               <div>
@@ -7848,7 +7854,7 @@ ${lesson.summary ? `🛠️ المحاور المنجزة: ${lesson.summary}\n` 
                   <span class="status-pill status-pill--active" style="font-size:0.72rem; padding:2px 8px;">حصة #${lesson.sessionNumber || '—'}</span>
                 </div>
                 <div style="display:flex; align-items:center; gap:14px; font-size:0.78rem; color:#94A3B8; margin-top:4px; flex-wrap:wrap;">
-                  <span style="display:inline-flex; align-items:center; gap:4px; font-family:monospace; color:#38BDF8;">
+                  <span style="display:inline-flex; align-items:center; gap:4px; font-family:monospace; color:#0284C7;">
                     ${UI_ICONS.calendar(13)} ${lesson.date} (${dayName})
                   </span>
                   ${lesson.educatorName ? `
@@ -7871,7 +7877,7 @@ ${lesson.summary ? `🛠️ المحاور المنجزة: ${lesson.summary}\n` 
                 ${UI_ICONS.whatsapp(14)}
                 إرسال للأولياء
               </button>
-              <button type="button" class="btn btn--outline btn--small" style="padding:5px 9px; font-size:0.75rem; color:#38BDF8; border-color:rgba(56,189,248,0.3);" onclick="openEditGroupLessonModal('${lesson.id}')" title="تعديل تفاصيل الدرس">
+              <button type="button" class="btn btn--outline btn--small" style="padding:5px 9px; font-size:0.75rem; color:#0284C7; border-color:rgba(2, 132, 199, 0.3);" onclick="openEditGroupLessonModal('${lesson.id}')" title="تعديل تفاصيل الدرس">
                 ${UI_ICONS.edit(13)}
               </button>
               <button type="button" class="btn btn--outline btn--small" style="padding:5px 9px; font-size:0.75rem; color:#EF4444; border-color:rgba(239,68,68,0.3);" onclick="deleteGroupLesson('${lesson.id}')" title="حذف الدرس من السجل">
@@ -7883,7 +7889,7 @@ ${lesson.summary ? `🛠️ المحاور المنجزة: ${lesson.summary}\n` 
           <!-- Lesson Summary Content -->
           ${lesson.summary ? `
             <div style="background:rgba(0,0,0,0.22); border-radius:8px; padding:12px 14px; margin-bottom:10px; border:1px solid rgba(255,255,255,0.04);">
-              <div style="font-size:0.78rem; font-weight:700; color:#38BDF8; margin-bottom:4px; display:flex; align-items:center; gap:6px;">
+              <div style="font-size:0.78rem; font-weight:700; color:#0284C7; margin-bottom:4px; display:flex; align-items:center; gap:6px;">
                 ${UI_ICONS.book(13)} المحاور التطبيقية وما تم إنجازه في الورشة:
               </div>
               <div style="font-size:0.84rem; color:#E2E8F0; line-height:1.6; white-space:pre-wrap;">${escapeHtml(lesson.summary)}</div>
@@ -8505,7 +8511,7 @@ ${lesson.summary ? `🛠️ المحاور المنجزة: ${lesson.summary}\n` 
     // Update cycle display in modal
     const cycleHeader = document.getElementById('quickAttCycleHeader');
     if (cycleHeader) {
-      cycleHeader.innerHTML = `${cycle.hasPreviousSession ? 'آخر حصة: <span style="color:#10B981;">' + cycle.lastDayName + ' ' + cycle.lastSessionDate + '</span> • ' : ''}<span style="color:#38BDF8;">موعد الحصة القادمة: ${cycle.nextDayName} ${cycle.nextSessionDate}</span>`;
+      cycleHeader.innerHTML = `${cycle.hasPreviousSession ? 'آخر حصة: <span style="color:#10B981;">' + cycle.lastDayName + ' ' + cycle.lastSessionDate + '</span> • ' : ''}<span style="color:#0284C7;">موعد الحصة القادمة: ${cycle.nextDayName} ${cycle.nextSessionDate}</span>`;
     }
     const scheduleLabel = document.getElementById('quickAttScheduleLabel');
     if (scheduleLabel) {
@@ -8704,7 +8710,7 @@ ${lesson.summary ? `🛠️ المحاور المنجزة: ${lesson.summary}\n` 
         avatarBorder = 'border:1px solid rgba(239,68,68,0.4); background:rgba(239,68,68,0.15); color:#FCA5A5;';
         statusBadge = isDeducted
           ? `<span style="background:rgba(239,68,68,0.18); color:#EF4444; border:1px solid rgba(239,68,68,0.35); font-size:0.7rem; font-weight:700; padding:2px 8px; border-radius:10px; display:inline-flex; align-items:center; gap:4px;">${UI_ICONS.scissors(10)} غائب (مخصومة)</span>`
-          : `<span style="background:rgba(56,189,248,0.15); color:#38BDF8; border:1px solid rgba(56,189,248,0.35); font-size:0.7rem; font-weight:700; padding:2px 8px; border-radius:10px; display:inline-flex; align-items:center; gap:4px;">${UI_ICONS.lock(10)} غائب (حصة محبوسة)</span>`;
+          : `<span style="background:rgba(2, 132, 199, 0.15); color:#0284C7; border:1px solid rgba(2, 132, 199, 0.35); font-size:0.7rem; font-weight:700; padding:2px 8px; border-radius:10px; display:inline-flex; align-items:center; gap:4px;">${UI_ICONS.lock(10)} غائب (حصة محبوسة)</span>`;
       } else if (isLate) {
         rowBg = 'background:rgba(245,158,11,0.06); border-right:4px solid #F59E0B; border-bottom:1px solid rgba(245,158,11,0.2);';
         avatarBorder = 'border:1px solid rgba(245,158,11,0.4); background:rgba(245,158,11,0.15); color:#FCD34D;';
@@ -9494,20 +9500,35 @@ ${lesson.summary ? `🛠️ المحاور المنجزة: ${lesson.summary}\n` 
       });
 
       statsGrid.innerHTML = `
-        <div class="stat-card" style="padding: 16px;">
-          <div class="stat-card__label" style="font-size:0.8rem; color:#94A3B8;">إجمالي القاعات والمخابر</div>
-          <div class="stat-card__value" style="font-size:1.6rem; color:#F8FAFC; margin-top:4px;">${totalRooms}</div>
-          <div style="font-size:0.75rem; color:#38BDF8; margin-top:4px;">مجهزة بأحدث التقنيات</div>
+        <div class="stat-card">
+          <div class="stat-card__top">
+            <span class="stat-card__title">إجمالي القاعات والمخابر</span>
+            <div class="stat-card__icon">${UI_ICONS.grid(18)}</div>
+          </div>
+          <div class="stat-card__value">${totalRooms}</div>
+          <div class="stat-card__footer">
+            <span class="trend-badge trend-badge--neutral">مجهزة للورشات</span>
+          </div>
         </div>
-        <div class="stat-card" style="padding: 16px;">
-          <div class="stat-card__label" style="font-size:0.8rem; color:#94A3B8;">القاعات الجاهزة والمتاحة</div>
-          <div class="stat-card__value" style="font-size:1.6rem; color:#10B981; margin-top:4px;">${availableRooms}</div>
-          <div style="font-size:0.75rem; color:#10B981; margin-top:4px;">جاهزة لاستقبال الحصص</div>
+        <div class="stat-card">
+          <div class="stat-card__top">
+            <span class="stat-card__title">القاعات المتاحة</span>
+            <div class="stat-card__icon">${UI_ICONS.door(18)}</div>
+          </div>
+          <div class="stat-card__value">${availableRooms}</div>
+          <div class="stat-card__footer">
+            <span class="trend-badge trend-badge--positive">جاهزة للاستقبال</span>
+          </div>
         </div>
-        <div class="stat-card" style="padding: 16px;">
-          <div class="stat-card__label" style="font-size:0.8rem; color:#94A3B8;">القاعات المشغولة حالياً</div>
-          <div class="stat-card__value" style="font-size:1.6rem; color:#F59E0B; margin-top:4px;">${occupiedRooms}</div>
-          <div style="font-size:0.75rem; color:#F59E0B; margin-top:4px;">حصص تدريبية جارية</div>
+        <div class="stat-card">
+          <div class="stat-card__top">
+            <span class="stat-card__title">القاعات المشغولة</span>
+            <div class="stat-card__icon">${UI_ICONS.clock(18)}</div>
+          </div>
+          <div class="stat-card__value">${occupiedRooms}</div>
+          <div class="stat-card__footer">
+            <span class="trend-badge ${occupiedRooms > 0 ? 'trend-badge--pending' : 'trend-badge--neutral'}">حصص جارية</span>
+          </div>
         </div>
       `;
     }
@@ -9534,7 +9555,7 @@ ${lesson.summary ? `🛠️ المحاور المنجزة: ${lesson.summary}\n` 
       const studentsCount = details.roomStudents.length;
 
       return `
-        <div class="stat-card" style="padding: 18px; display:flex; flex-direction:column; justify-content:space-between; border: 1px solid rgba(56, 189, 248, 0.2); background: linear-gradient(145deg, rgba(11, 19, 43, 0.85) 0%, rgba(7, 13, 25, 0.95) 100%); border-radius: 12px;">
+        <div class="stat-card" style="padding: 18px; display:flex; flex-direction:column; justify-content:space-between; border: 1px solid rgba(2, 132, 199, 0.2); background: linear-gradient(145deg, rgba(11, 19, 43, 0.85) 0%, rgba(7, 13, 25, 0.95) 100%); border-radius: 12px;">
           <div>
             <!-- Top Header -->
             <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:12px;">
@@ -9546,14 +9567,14 @@ ${lesson.summary ? `🛠️ المحاور المنجزة: ${lesson.summary}\n` 
             </div>
 
             <!-- Assigned Educator Block -->
-            <div style="background:rgba(15, 23, 42, 0.7); border:1px solid rgba(56, 189, 248, 0.2); border-radius:8px; padding:10px 12px; margin-bottom:12px;">
+            <div style="background:rgba(15, 23, 42, 0.7); border:1px solid rgba(2, 132, 199, 0.2); border-radius:8px; padding:10px 12px; margin-bottom:12px;">
               <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
-                <span style="font-size:0.7rem; color:#38BDF8; font-weight:700; text-transform:uppercase; letter-spacing:0.5px;">الأستاذ المدرس للقاعة</span>
+                <span style="font-size:0.7rem; color:#0284C7; font-weight:700; text-transform:uppercase; letter-spacing:0.5px;">الأستاذ المدرس للقاعة</span>
                 ${details.educatorSpecialty ? `<span style="font-size:0.7rem; color:#94A3B8;">${details.educatorSpecialty}</span>` : ''}
               </div>
               <div style="display:flex; align-items:center; justify-content:space-between;">
                 <div style="display:flex; align-items:center; gap:8px;">
-                  <div style="width:30px; height:30px; border-radius:6px; background:rgba(56,189,248,0.15); color:#38BDF8; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:0.85rem;">
+                  <div style="width:30px; height:30px; border-radius:6px; background:rgba(2, 132, 199, 0.15); color:#0284C7; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:0.85rem;">
                     ${details.educatorName ? details.educatorName.charAt(0) : '—'}
                   </div>
                   <div>
@@ -9568,7 +9589,7 @@ ${lesson.summary ? `🛠️ المحاور المنجزة: ${lesson.summary}\n` 
             <div style="background:rgba(15, 23, 42, 0.4); border:1px solid rgba(255, 255, 255, 0.05); border-radius:8px; padding:10px 12px; margin-bottom:14px;">
               <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
                 <span style="font-size:0.78rem; color:#CBD5E1;">الأفواج المقررة:</span>
-                <span style="font-size:0.78rem; font-weight:700; color:#38BDF8; max-width:60%; text-align:left; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="${groupNames}">
+                <span style="font-size:0.78rem; font-weight:700; color:#0284C7; max-width:60%; text-align:left; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="${groupNames}">
                   ${groupNames}
                 </span>
               </div>
@@ -9627,7 +9648,7 @@ ${lesson.summary ? `🛠️ المحاور المنجزة: ${lesson.summary}\n` 
     if (headerCard) {
       const scheduleHtml = details.roomSessions.length > 0
         ? details.roomSessions.map(s => `
-            <span style="display:inline-flex; align-items:center; gap:4px; font-size:0.75rem; background:rgba(56,189,248,0.12); color:#38BDF8; padding:3px 8px; border-radius:6px; font-weight:600;">
+            <span style="display:inline-flex; align-items:center; gap:4px; font-size:0.75rem; background:rgba(2, 132, 199, 0.12); color:#0284C7; padding:3px 8px; border-radius:6px; font-weight:600;">
               ${UI_ICONS.calendar(12)} ${s.day || ''} (${s.startTime} - ${s.endTime}) • ${s.groupName || ''}
             </span>
           `).join(' ')
@@ -9636,12 +9657,12 @@ ${lesson.summary ? `🛠️ المحاور المنجزة: ${lesson.summary}\n` 
       headerCard.innerHTML = `
         <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px;">
           <!-- Educator Card -->
-          <div style="background:rgba(15,23,42,0.75); border:1px solid rgba(56,189,248,0.22); border-radius:10px; padding:14px;">
-            <div style="font-size:0.72rem; color:#38BDF8; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:8px;">
+          <div style="background:rgba(15,23,42,0.75); border:1px solid rgba(2, 132, 199, 0.22); border-radius:10px; padding:14px;">
+            <div style="font-size:0.72rem; color:#0284C7; font-weight:800; text-transform:uppercase; letter-spacing:0.5px; margin-bottom:8px;">
               الأستاذ المدرس للقاعة
             </div>
             <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
-              <div style="width:38px; height:38px; border-radius:8px; background:rgba(56,189,248,0.18); border:1px solid rgba(56,189,248,0.3); color:#38BDF8; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:1rem;">
+              <div style="width:38px; height:38px; border-radius:8px; background:rgba(2, 132, 199, 0.18); border:1px solid rgba(2, 132, 199, 0.3); color:#0284C7; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:1rem;">
                 ${details.educatorName ? details.educatorName.charAt(0) : '—'}
               </div>
               <div>
@@ -9724,7 +9745,7 @@ ${lesson.summary ? `🛠️ المحاور المنجزة: ${lesson.summary}\n` 
           <td style="text-align:center; font-family:monospace; color:#64748B; font-weight:700;">${index + 1}</td>
           <td>
             <div style="display:flex; align-items:center; gap:8px;">
-              <div style="width:30px; height:30px; border-radius:6px; background:rgba(56,189,248,0.12); color:#38BDF8; font-weight:700; display:flex; align-items:center; justify-content:center; font-size:0.8rem;">
+              <div style="width:30px; height:30px; border-radius:6px; background:rgba(2, 132, 199, 0.12); color:#0284C7; font-weight:700; display:flex; align-items:center; justify-content:center; font-size:0.8rem;">
                 ${avatarInitial}
               </div>
               <div>
@@ -9734,7 +9755,7 @@ ${lesson.summary ? `🛠️ المحاور المنجزة: ${lesson.summary}\n` 
             </div>
           </td>
           <td>
-            <div style="font-weight:700; color:#38BDF8;">${stu.group || '—'}</div>
+            <div style="font-weight:700; color:#0284C7;">${stu.group || '—'}</div>
             <div style="font-size:0.75rem; color:#94A3B8;">${stu.level || ''}</div>
           </td>
           <td>
@@ -9749,7 +9770,7 @@ ${lesson.summary ? `🛠️ المحاور المنجزة: ${lesson.summary}\n` 
           <td style="text-align:center;">
             <div style="display:inline-flex; gap:4px;">
               <button class="btn btn--outline btn--small" style="padding:3px 7px; font-size:0.75rem;" title="الملف الشامل" onclick="closeRoomDetailsModal(); openStudentProfile('${stu.id}')">الملف</button>
-              <button class="btn btn--outline btn--small" style="padding:3px 7px; font-size:0.75rem; border-color:rgba(56,189,248,0.35); color:#38BDF8;" title="بطاقة التلميذ" onclick="closeRoomDetailsModal(); openStudentIdCard('${stu.id}')">بطاقة</button>
+              <button class="btn btn--outline btn--small" style="padding:3px 7px; font-size:0.75rem; border-color:rgba(2, 132, 199, 0.35); color:#0284C7;" title="بطاقة التلميذ" onclick="closeRoomDetailsModal(); openStudentIdCard('${stu.id}')">بطاقة</button>
             </div>
           </td>
         </tr>
@@ -10149,7 +10170,7 @@ ${lesson.summary ? `🛠️ المحاور المنجزة: ${lesson.summary}\n` 
           const timeSlotStr = `${s.startTime || '14:00'} - ${s.endTime || '16:00'}`;
           const eduDisplay = s.educatorName || s.educator || 'غير محدد';
           sessionsHtml += `
-            <div class="schedule-session" style="border-right: 3px solid #38BDF8; padding: 6px 8px; margin-bottom: 4px;">
+            <div class="schedule-session" style="border-right: 3px solid #0284C7; padding: 6px 8px; margin-bottom: 4px;">
               <button class="schedule-session__delete" onclick="deleteSession('${s.id}')" title="حذف الحصة">&times;</button>
               <div class="schedule-session__title" style="font-weight:800; font-size:0.86rem; color:#FFFFFF; margin-bottom:3px;">${s.groupName}</div>
               <div style="font-size:0.75rem; color:#94A3B8; margin-bottom:2px;">${eduDisplay}</div>
@@ -10719,7 +10740,7 @@ ${lesson.summary ? `🛠️ المحاور المنجزة: ${lesson.summary}\n` 
     preview.innerHTML = `
       <div style="color:#F8FAFC; font-weight:800; margin-bottom:4px;">تفاصيل الفوج المختار: ${grp.name}</div>
       <div>${UI_ICONS.calendar(12)} يوم الحصة: <strong style="color:#FBBF24;">${grp.day || 'السبت'}</strong></div>
-      <div>${UI_ICONS.clock(12)} التوقيت: <strong style="color:#38BDF8;">${grp.timeSlot || '14:00 - 16:00'}</strong></div>
+      <div>${UI_ICONS.clock(12)} التوقيت: <strong style="color:#0284C7;">${grp.timeSlot || '14:00 - 16:00'}</strong></div>
       <div>القاعة: <strong>${room ? room.name : 'القاعة الرئيسية'}</strong></div>
       <div>الأستاذ المؤطر: <strong>${edu ? edu.name : 'إدارة الأكاديمية'}</strong></div>
     `;
@@ -11685,7 +11706,7 @@ ${lesson.summary ? `🛠️ المحاور المنجزة: ${lesson.summary}\n` 
             <td style="padding:6px 10px; color:#94A3B8; font-size:0.72rem;">
               ${f.createdDateStr || '—'}
             </td>
-            <td style="padding:6px 10px; color:#38BDF8; font-family:monospace;">
+            <td style="padding:6px 10px; color:#0284C7; font-family:monospace;">
               ${f.sizeFormatted}
             </td>
             <td style="padding:6px 10px; text-align:center; white-space:nowrap;">
@@ -11839,7 +11860,7 @@ ${lesson.summary ? `🛠️ المحاور المنجزة: ${lesson.summary}\n` 
     }
 
     tbody.innerHTML = logs.slice(0, 10).map(l => {
-      let badgeStyle = 'color:#38BDF8; background:rgba(56,189,248,0.1); border:1px solid rgba(56,189,248,0.25);';
+      let badgeStyle = 'color:#0284C7; background:rgba(2, 132, 199, 0.1); border:1px solid rgba(2, 132, 199, 0.25);';
       if (l.level === 'warning') badgeStyle = 'color:#F59E0B; background:rgba(245,158,11,0.1); border:1px solid rgba(245,158,11,0.25);';
       if (l.level === 'success') badgeStyle = 'color:#10B981; background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.25);';
       return `
@@ -12081,7 +12102,7 @@ ${lesson.summary ? `🛠️ المحاور المنجزة: ${lesson.summary}\n` 
             <img src="${info.qr}" style="width:180px; height:180px; border-radius:8px; border:3px solid rgba(2,132,199,0.3);" alt="QR Code">
             <div style="font-size:0.78rem; color:var(--color-text-dim); text-align:center; line-height:1.6;">
               امسح هذا الرمز بكاميرا هاتفك<br>
-              <span style="color:#38BDF8; font-weight:700;">${info.ip}:${info.port}</span>
+              <span style="color:#0284C7; font-weight:700;">${info.ip}:${info.port}</span>
             </div>
           `;
         } else if (qrContainer) {
@@ -12548,7 +12569,7 @@ ${lesson.summary ? `🛠️ المحاور المنجزة: ${lesson.summary}\n` 
           return `
             <tr style="border-bottom:1px solid rgba(255,255,255,0.05);">
               <td style="padding:10px 12px; font-weight:700; color:#f8fafc;">${s.name}</td>
-              <td style="padding:10px 12px; color:#38BDF8; font-weight:600;">${pName}</td>
+              <td style="padding:10px 12px; color:#0284C7; font-weight:600;">${pName}</td>
               <td style="padding:10px 12px; font-family:monospace;">${phone}</td>
               <td style="padding:10px 12px; color:#94A3B8;">${timeline.lastDateStr}</td>
               <td style="padding:10px 12px;"><span style="color:#EF4444; font-weight:700;">${timeline.elapsedText}</span></td>
@@ -12591,7 +12612,7 @@ ${lesson.summary ? `🛠️ المحاور المنجزة: ${lesson.summary}\n` 
           return `
             <tr style="border-bottom:1px solid rgba(255,255,255,0.05);">
               <td style="padding:10px 12px; font-weight:700; color:#f8fafc;">${a.studentName || stu.name}</td>
-              <td style="padding:10px 12px; color:#38BDF8; font-weight:600;">${pName}</td>
+              <td style="padding:10px 12px; color:#0284C7; font-weight:600;">${pName}</td>
               <td style="padding:10px 12px; font-family:monospace;">${phone}</td>
               <td style="padding:10px 12px; color:#94A3B8;">${a.groupName || stu.group || '—'} (${a.sessionTime || '—'})</td>
               <td style="padding:10px 12px;">${statusBadge}</td>
@@ -13318,7 +13339,7 @@ ${latestNote ? `- ملاحظة إضافية: "${latestNote}"` : ''}
           </div>
           <div style="background:rgba(255,255,255,0.03); padding:8px; border-radius:6px; border:1px solid rgba(255,255,255,0.05);">
             <div style="font-size:0.72rem; color:#94A3B8;">الحصص المنجزة</div>
-            <div style="font-size:1.1rem; font-weight:800; color:#38BDF8;">${present} حصة</div>
+            <div style="font-size:1.1rem; font-weight:800; color:#0284C7;">${present} حصة</div>
           </div>
           <div style="background:rgba(255,255,255,0.03); padding:8px; border-radius:6px; border:1px solid rgba(255,255,255,0.05);">
             <div style="font-size:0.72rem; color:#94A3B8;">الحصص المتبقية</div>
@@ -13571,11 +13592,11 @@ ${latestNote ? `- ملاحظة إضافية: "${latestNote}"` : ''}
     tbody.innerHTML = logs.map(l => `
       <tr style="border-bottom:1px solid rgba(255,255,255,0.04);">
         <td style="padding:8px 12px; font-weight:700; color:#F8FAFC;">${l.studentName || 'زائر جديد'}</td>
-        <td style="padding:8px 12px; font-family:monospace; color:#38BDF8;">${l.phone || '—'}</td>
+        <td style="padding:8px 12px; font-family:monospace; color:#0284C7;">${l.phone || '—'}</td>
         <td style="padding:8px 12px; color:#CBD5E1; max-width:240px; white-space:pre-wrap;">${l.incomingText}</td>
         <td style="padding:8px 12px; color:#A7F3D0; max-width:320px; white-space:pre-wrap; line-height:1.4;">${l.replyText}</td>
         <td style="padding:8px 12px; text-align:center;">
-          <span class="status-pill" style="font-size:0.68rem; background:rgba(56,189,248,0.1); color:#38BDF8; border:1px solid rgba(56,189,248,0.2);">${l.aiEngine || 'AI'}</span>
+          <span class="status-pill" style="font-size:0.68rem; background:rgba(2, 132, 199, 0.1); color:#0284C7; border:1px solid rgba(2, 132, 199, 0.2);">${l.aiEngine || 'AI'}</span>
         </td>
       </tr>
     `).join('');

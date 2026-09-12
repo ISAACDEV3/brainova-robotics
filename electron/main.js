@@ -513,6 +513,13 @@ function createMain(splash) {
     return { action: 'deny' };
   });
 
+  // Block DevTools shortcuts (F12, Ctrl+Shift+I) for clean enterprise production experience
+  mainWindow.webContents.on('before-input-event', (event, input) => {
+    if (input.key === 'F12' || (input.control && input.shift && input.key && input.key.toLowerCase() === 'i')) {
+      event.preventDefault();
+    }
+  });
+
   mainWindow.on('show', () => {
     try {
       if (!mainWindow.isMaximized()) {
@@ -732,11 +739,11 @@ function createMain(splash) {
     launchMainWindow();
   });
 
-  // Ensure splash card is displayed first and finishes its complete loading sequence (~2450ms)
+  // Natural brief splash screen transition (~700ms)
   setTimeout(() => {
     isSplashFinished = true;
     launchMainWindow();
-  }, 2450);
+  }, 700);
 
   mainWindow.on('close', () => {
     performAutoBackup();
@@ -777,31 +784,34 @@ function openWindow(file, w = 1200, h = 800) {
 
 // ── MENU ──────────────────────────────────────────────────────────────────────
 function buildMenu() {
+  const isDev = !app.isPackaged;
+  const viewSubmenu = [
+    { role: 'reload',           label: 'إعادة تحميل' },
+    ...(isDev ? [{ role: 'toggleDevTools', label: 'أدوات المطور' }] : []),
+    { type: 'separator' },
+    { role: 'resetZoom',        label: 'الحجم الافتراضي' },
+    { role: 'zoomIn',           label: 'تكبير (+)' },
+    { role: 'zoomOut',          label: 'تصغير (-)' },
+    { type: 'separator' },
+    { role: 'togglefullscreen', label: 'ملء الشاشة (F11)' }
+  ];
+
   const template = [
     {
       label: 'Brainova',
       submenu: [
-        { label: '📊 لوحة التحكم', click: () => mainWindow && mainWindow.focus() },
+        { label: 'لوحة التحكم', click: () => mainWindow && mainWindow.focus() },
         { type: 'separator' },
-        { label: '📁 مجلد النسخ الاحتياطية', click: () => shell.openPath(getBackupDirectory()) },
+        { label: 'مجلد النسخ الاحتياطية', click: () => shell.openPath(getBackupDirectory()) },
         { type: 'separator' },
-        { label: '🏠 الموقع الرسمي للأكاديمية',  click: () => openWindow('index.html', 1300, 800) },
+        { label: 'الموقع الرسمي للأكاديمية',  click: () => openWindow('index.html', 1300, 800) },
         { type: 'separator' },
-        { label: '🚪 خروج', role: 'quit' }
+        { label: 'خروج', role: 'quit' }
       ]
     },
     {
       label: 'عرض',
-      submenu: [
-        { role: 'reload',           label: 'إعادة تحميل' },
-        { role: 'toggleDevTools',   label: 'أدوات المطور' },
-        { type: 'separator' },
-        { role: 'resetZoom',        label: 'الحجم الافتراضي' },
-        { role: 'zoomIn',           label: 'تكبير (+)' },
-        { role: 'zoomOut',          label: 'تصغير (-)' },
-        { type: 'separator' },
-        { role: 'togglefullscreen', label: 'ملء الشاشة (F11)' }
-      ]
+      submenu: viewSubmenu
     },
     {
       label: 'نافذة',
@@ -821,10 +831,10 @@ function buildTray() {
   tray = new Tray(iconPath);
   tray.setToolTip('Brainova Robotics Academy');
   const ctxMenu = Menu.buildFromTemplate([
-    { label: '📊 لوحة التحكم',   click: () => { if (mainWindow) { mainWindow.show(); mainWindow.focus(); } } },
-    { label: '📁 فتح مجلد النسخ الاحتياطية', click: () => shell.openPath(getBackupDirectory()) },
+    { label: 'لوحة التحكم',   click: () => { if (mainWindow) { mainWindow.show(); mainWindow.focus(); } } },
+    { label: 'مجلد النسخ الاحتياطية', click: () => shell.openPath(getBackupDirectory()) },
     { type: 'separator' },
-    { label: '🚪 إغلاق البرنامج', click: () => app.quit() }
+    { label: 'إغلاق البرنامج', click: () => app.quit() }
   ]);
   tray.setContextMenu(ctxMenu);
   tray.on('double-click', () => { if (mainWindow) { mainWindow.show(); mainWindow.focus(); } });
