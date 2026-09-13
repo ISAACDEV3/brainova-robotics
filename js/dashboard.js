@@ -1624,7 +1624,7 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
             ${heldAbsentCount > 0 ? `
               <div style="color:#06B6D4; font-weight:700; font-size:0.74rem; display:inline-flex; align-items:center; gap:5px;">
-                ${UI_ICONS.lock(12)} ${heldAbsentCount} ${heldAbsentCount === 1 ? 'حصة محبوسة' : (heldAbsentCount === 2 ? 'حصتين محبوستين' : 'حصص محبوسة')}
+                ${UI_ICONS.lock(12)} ${heldAbsentCount} ${heldAbsentCount === 1 ? 'حصة محسوبة' : (heldAbsentCount === 2 ? 'حصتين محسوبتين' : 'حصص محسوبة')}
               </div>
             ` : ''}
             <div style="color:#EF4444; font-weight:800; font-size:0.78rem; white-space:nowrap; display:inline-flex; align-items:center; gap:5px;" title="${stu.debtNotes || ''}">
@@ -1637,7 +1637,7 @@ document.addEventListener('DOMContentLoaded', () => {
         sessionsBadge = `
           <div style="display:flex; flex-direction:column; gap:3px;">
             <span class="payment-badge paid" style="background:rgba(16,185,129,0.14); color:#10B981; border:1px solid rgba(16,185,129,0.35); padding:3px 8px; border-radius:5px; font-weight:800; font-size:0.74rem; display:inline-flex; align-items:center; gap:5px;">${UI_ICONS.check(13)} ${sessions} حصص (${activeBalance.toLocaleString()} دج)</span>
-            ${heldAbsentCount > 0 ? `<span style="color:#06B6D4; font-size:0.72rem; font-weight:700; display:inline-flex; align-items:center; gap:4px;">${UI_ICONS.lock(11)} ${heldAbsentCount} غياب محبوس (محفوظ)</span>` : ''}
+            ${heldAbsentCount > 0 ? `<span style="color:#06B6D4; font-size:0.72rem; font-weight:700; display:inline-flex; align-items:center; gap:4px;">${UI_ICONS.lock(11)} ${heldAbsentCount} غياب محسوب (محفوظ)</span>` : ''}
           </div>
         `;
       } else if (balance < 0) {
@@ -1646,7 +1646,7 @@ document.addEventListener('DOMContentLoaded', () => {
         sessionsBadge = `
           <div style="display:flex; flex-direction:column; gap:3px;">
             <span class="payment-badge partial" style="background:rgba(245,158,11,0.14); color:#F59E0B; border:1px solid rgba(245,158,11,0.35); padding:3px 8px; border-radius:5px; font-weight:800; font-size:0.74rem; display:inline-flex; align-items:center; gap:5px;">${UI_ICONS.hourglass(13)} نفدت الحصص</span>
-            ${heldAbsentCount > 0 ? `<span style="color:#06B6D4; font-size:0.72rem; font-weight:700; display:inline-flex; align-items:center; gap:4px;">${UI_ICONS.lock(11)} ${heldAbsentCount} غياب محبوس (محفوظ)</span>` : ''}
+            ${heldAbsentCount > 0 ? `<span style="color:#06B6D4; font-size:0.72rem; font-weight:700; display:inline-flex; align-items:center; gap:4px;">${UI_ICONS.lock(11)} ${heldAbsentCount} غياب محسوب (محفوظ)</span>` : ''}
           </div>
         `;
       }
@@ -2272,7 +2272,7 @@ document.addEventListener('DOMContentLoaded', () => {
         avatarBorder = 'border:1px solid rgba(239,68,68,0.4); background:rgba(239,68,68,0.15); color:#FCA5A5;';
         statusBadge = isDeducted 
           ? `<span class="badge-status-absent-deducted">${UI_ICONS.scissors(11)} غائب (حصة مخصومة)</span>` 
-          : `<span class="badge-status-absent-held">${UI_ICONS.lock(11)} غائب (حصة محبوسة)</span>`;
+          : `<span class="badge-status-absent-held">${UI_ICONS.lock(11)} غائب (حصة محسوبة)</span>`;
       } else if (isLate) {
         rowClass = 'att-row-late';
         avatarBorder = 'border:1px solid rgba(245,158,11,0.4); background:rgba(245,158,11,0.15); color:#FCD34D;';
@@ -2309,10 +2309,10 @@ document.addEventListener('DOMContentLoaded', () => {
               <button type="button" 
                 class="att-deduct-toggle-btn ${isDeducted ? 'is-deducted' : 'is-held'}" 
                 onclick="toggleAttendanceDeduction('${stu.id}')"
-                title="انقر للتبديل بين حبس الحصة وخصمها من الرصيد">
+                title="انقر للتبديل بين احتساب الحصة وخصمها من الرصيد">
                 ${isDeducted 
                   ? `${UI_ICONS.scissors(11)} <span>خصم الحصة من الرصيد</span>` 
-                  : `${UI_ICONS.lock(11)} <span>حبس الحصة (لا تُخصم)</span>`}
+                  : `${UI_ICONS.lock(11)} <span>حصة محسوبة (لا تُخصم)</span>`}
               </button>
             </div>
           </td>
@@ -2368,7 +2368,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (status === 'absent') {
         badge.innerHTML = isDeducted 
           ? `<span class="badge-status-absent-deducted">${UI_ICONS.scissors(11)} غائب (حصة مخصومة)</span>` 
-          : `<span class="badge-status-absent-held">${UI_ICONS.lock(11)} غائب (حصة محبوسة)</span>`;
+          : `<span class="badge-status-absent-held">${UI_ICONS.lock(11)} غائب (حصة محسوبة)</span>`;
       } else if (status === 'late') {
         badge.innerHTML = `<span class="badge-status-late">${UI_ICONS.clock(11)} متأخر</span>`;
       } else {
@@ -2402,10 +2402,10 @@ document.addEventListener('DOMContentLoaded', () => {
           <button type="button" 
             class="att-deduct-toggle-btn ${isDeducted ? 'is-deducted' : 'is-held'}" 
             onclick="toggleAttendanceDeduction('${studentId}')"
-            title="انقر للتبديل بين حبس الحصة وخصمها من الرصيد">
+            title="انقر للتبديل بين احتساب الحصة وخصمها من الرصيد">
             ${isDeducted 
               ? `${UI_ICONS.scissors(11)} <span>خصم الحصة من الرصيد</span>` 
-              : `${UI_ICONS.lock(11)} <span>حبس الحصة (لا تُخصم)</span>`}
+              : `${UI_ICONS.lock(11)} <span>حصة محسوبة (لا تُخصم)</span>`}
           </button>
         `;
       }
@@ -2425,7 +2425,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (badge) {
       badge.innerHTML = isDeducted 
         ? `<span class="badge-status-absent-deducted">${UI_ICONS.scissors(11)} غائب (حصة مخصومة)</span>` 
-        : `<span class="badge-status-absent-held">${UI_ICONS.lock(11)} غائب (حصة محبوسة)</span>`;
+        : `<span class="badge-status-absent-held">${UI_ICONS.lock(11)} غائب (حصة محسوبة)</span>`;
     }
 
     const ctrl = document.getElementById(`att-absence-ctrl-${studentId}`);
@@ -2434,15 +2434,15 @@ document.addEventListener('DOMContentLoaded', () => {
         <button type="button" 
           class="att-deduct-toggle-btn ${isDeducted ? 'is-deducted' : 'is-held'}" 
           onclick="toggleAttendanceDeduction('${studentId}')"
-          title="انقر للتبديل بين حبس الحصة وخصمها من الرصيد">
+          title="انقر للتبديل بين احتساب الحصة وخصمها من الرصيد">
           ${isDeducted 
             ? `${UI_ICONS.scissors(11)} <span>خصم الحصة من الرصيد</span>` 
-            : `${UI_ICONS.lock(11)} <span>حبس الحصة (لا تُخصم)</span>`}
+            : `${UI_ICONS.lock(11)} <span>حصة محسوبة (لا تُخصم)</span>`}
         </button>
       `;
     }
 
-    showToast(isDeducted ? 'تم ضبط الغياب ليتم خصم الحصة من الرصيد' : 'تم حبس الحصة (لن يتم خصمها من رصيد التلميذ)', 'info');
+    showToast(isDeducted ? 'تم ضبط الغياب ليتم خصم الحصة من الرصيد' : 'تم احتساب الحصة كحصة محسوبة (لن يتم خصمها من رصيد التلميذ)', 'info');
   };
 
   window.setAttendanceNote = function(studentId, note) {
@@ -3607,7 +3607,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (att.status === 'absent') {
         const isHeld = (att.deductSession === false || att.freezeSession);
         if (isHeld) {
-          coverageBadge = `<span class="coverage-neutral" style="background:rgba(2, 132, 199, 0.12); color:#0284C7; border:1px solid rgba(2, 132, 199, 0.3); font-weight:700; padding:2px 7px; border-radius:4px; display:inline-flex; align-items:center; gap:4px;">${UI_ICONS.lock(10)} حصة محبوسة (غياب معفى)</span>`;
+          coverageBadge = `<span class="coverage-neutral" style="background:rgba(2, 132, 199, 0.12); color:#0284C7; border:1px solid rgba(2, 132, 199, 0.3); font-weight:700; padding:2px 7px; border-radius:4px; display:inline-flex; align-items:center; gap:4px;">${UI_ICONS.lock(10)} حصة محسوبة (غياب معفى)</span>`;
         } else {
           coverageBadge = `<span class="coverage-debt" style="background:rgba(239,68,68,0.15); color:#EF4444; border:1px solid rgba(239,68,68,0.3); font-weight:700; padding:2px 7px; border-radius:4px; display:inline-flex; align-items:center; gap:4px;">${UI_ICONS.scissors(10)} غياب مخصوم من الرصيد</span>`;
         }
@@ -3693,7 +3693,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <div class="dossier-kpi-val" style="color:#0284C7;">
             ${attendedCount} <span style="font-size:0.75rem; font-weight:600; color:#94A3B8;">حصص مدروسة فعلياً</span>
           </div>
-          <div class="dossier-kpi-sub">${coveredAttendedCount} مغطاة • ${heldAbsentCount > 0 ? `${heldAbsentCount} محبوسة (معفية) • ` : ''}${hasDebtStatus ? `${unpaidDebtSessions} غير مسددة (دين)` : 'لا توجد ديون معلقة'}</div>
+          <div class="dossier-kpi-sub">${coveredAttendedCount} مغطاة • ${heldAbsentCount > 0 ? `${heldAbsentCount} محسوبة (معفية) • ` : ''}${hasDebtStatus ? `${unpaidDebtSessions} غير مسددة (دين)` : 'لا توجد ديون معلقة'}</div>
         </div>
 
         <div class="dossier-kpi-card">
@@ -3826,8 +3826,8 @@ document.addEventListener('DOMContentLoaded', () => {
                   } else {
                     const isHeld = (att.deductSession === false || att.freezeSession);
                     statusBadge = isHeld
-                      ? `<button type="button" class="quick-att-deduct-btn is-held" onclick="toggleAbsentRecordDeduction('${att.id}', '${stu.id}')" title="انقر لتغيير الحالة إلى مخصومة من الرصيد">${UI_ICONS.lock(10)} <span>غائب (حصة محبوسة)</span></button>`
-                      : `<button type="button" class="quick-att-deduct-btn is-deducted" onclick="toggleAbsentRecordDeduction('${att.id}', '${stu.id}')" title="انقر لتغيير الحالة إلى حصة محبوسة">${UI_ICONS.scissors(10)} <span>غائب (مخصومة)</span></button>`;
+                      ? `<button type="button" class="quick-att-deduct-btn is-held" onclick="toggleAbsentRecordDeduction('${att.id}', '${stu.id}')" title="انقر لتغيير الحالة إلى مخصومة من الرصيد">${UI_ICONS.lock(10)} <span>غائب (حصة محسوبة)</span></button>`
+                      : `<button type="button" class="quick-att-deduct-btn is-deducted" onclick="toggleAbsentRecordDeduction('${att.id}', '${stu.id}')" title="انقر لتغيير الحالة إلى حصة محسوبة">${UI_ICONS.scissors(10)} <span>غائب (مخصومة)</span></button>`;
                   }
 
                   return `
@@ -4159,7 +4159,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const deductLbl = document.getElementById('sessionDeductLabel');
     if (status === 'absent') {
       deductCb.checked = false;
-      if (deductLbl) deductLbl.textContent = 'خصم الحصة من الرصيد (اتركه غير محدد لحبس الحصة عند الغياب)';
+      if (deductLbl) deductLbl.textContent = 'خصم الحصة من الرصيد (اتركه غير محدد لاحتساب الحصة عند الغياب)';
     } else {
       deductCb.checked = true;
       if (deductLbl) deductLbl.textContent = 'خصم حصة واحدة (1) من رصيد الحصص المتبقية للتلميذ';
@@ -4286,7 +4286,7 @@ document.addEventListener('DOMContentLoaded', () => {
         } else {
           stu.sessionsRemaining = (stu.sessionsRemaining || 0) + 1;
         }
-        showToast('تم تحويل الحصة إلى (حصة محبوسة) واسترجاعها إلى رصيد التلميذ بنجاح!', 'success');
+        showToast('تم تحويل الحصة إلى (حصة محسوبة) واسترجاعها إلى رصيد التلميذ بنجاح!', 'success');
       } else {
         // Was held, now deducted -> deduct session
         if (stu.sessionsRemaining > 0) {
@@ -4413,7 +4413,7 @@ document.addEventListener('DOMContentLoaded', () => {
       let covText = '';
       if (att.status === 'absent') {
         const isHeld = (att.deductSession === false || att.freezeSession);
-        covText = isHeld ? 'حصة محبوسة (غياب معفى)' : 'مخصومة من الرصيد (غياب)';
+        covText = isHeld ? 'حصة محسوبة (غياب معفى)' : 'مخصومة من الرصيد (غياب)';
       } else {
         runningAttendedIndex++;
         if (runningAttendedIndex <= coveredAttendedCount) {
@@ -4494,11 +4494,11 @@ document.addEventListener('DOMContentLoaded', () => {
           </div>
           <div class="kpi-cell">
             <div class="kpi-lbl">الحصص الفعلية</div>
-            <div class="kpi-val">${attendedCount} مدروسة ${heldAbsentCount > 0 ? `(${heldAbsentCount} محبوسة)` : ''}</div>
+            <div class="kpi-val">${attendedCount} مدروسة ${heldAbsentCount > 0 ? `(${heldAbsentCount} محسوبة)` : ''}</div>
           </div>
           <div class="kpi-cell">
             <div class="kpi-lbl">التغطية بالاشتراك</div>
-            <div class="kpi-val">${coveredAttendedCount} مغطاة ${heldAbsentCount > 0 ? `+ ${heldAbsentCount} محبوسة` : ''}</div>
+            <div class="kpi-val">${coveredAttendedCount} مغطاة ${heldAbsentCount > 0 ? `+ ${heldAbsentCount} محسوبة` : ''}</div>
           </div>
           <div class="kpi-cell">
             <div class="kpi-lbl">المستحقات والديون</div>
@@ -8157,7 +8157,7 @@ ${lesson.summary ? `🛠️ المحاور المنجزة: ${lesson.summary}\n` 
           if (isHeld) {
             absH++;
             statusStr = '<strong style="color:#7C3AED;">غائب (محفوظ للتعويض)</strong>';
-            effectStr = 'رصيد محبوس لم يُخصم';
+            effectStr = 'رصيد محسوب لم يُخصم';
           } else {
             absD++;
             statusStr = '<strong style="color:#DC2626;">غائب (مخصوم)</strong>';
@@ -8725,7 +8725,7 @@ ${lesson.summary ? `🛠️ المحاور المنجزة: ${lesson.summary}\n` 
         avatarBorder = 'border:1px solid rgba(239,68,68,0.4); background:rgba(239,68,68,0.15); color:#FCA5A5;';
         statusBadge = isDeducted
           ? `<span style="background:rgba(239,68,68,0.18); color:#EF4444; border:1px solid rgba(239,68,68,0.35); font-size:0.7rem; font-weight:700; padding:2px 8px; border-radius:10px; display:inline-flex; align-items:center; gap:4px;">${UI_ICONS.scissors(10)} غائب (مخصومة)</span>`
-          : `<span style="background:rgba(2, 132, 199, 0.15); color:#0284C7; border:1px solid rgba(2, 132, 199, 0.35); font-size:0.7rem; font-weight:700; padding:2px 8px; border-radius:10px; display:inline-flex; align-items:center; gap:4px;">${UI_ICONS.lock(10)} غائب (حصة محبوسة)</span>`;
+          : `<span style="background:rgba(2, 132, 199, 0.15); color:#0284C7; border:1px solid rgba(2, 132, 199, 0.35); font-size:0.7rem; font-weight:700; padding:2px 8px; border-radius:10px; display:inline-flex; align-items:center; gap:4px;">${UI_ICONS.lock(10)} غائب (حصة محسوبة)</span>`;
       } else if (isLate) {
         rowBg = 'background:rgba(245,158,11,0.06); border-right:4px solid #F59E0B; border-bottom:1px solid rgba(245,158,11,0.2);';
         avatarBorder = 'border:1px solid rgba(245,158,11,0.4); background:rgba(245,158,11,0.15); color:#FCD34D;';
@@ -8777,10 +8777,10 @@ ${lesson.summary ? `🛠️ المحاور المنجزة: ${lesson.summary}\n` 
               <button type="button" 
                 class="quick-att-deduct-btn ${isDeducted ? 'is-deducted' : 'is-held'}" 
                 onclick="toggleQuickStudentDeduction('${stu.id}')"
-                title="انقر للتبديل بين حبس الحصة وخصمها من الرصيد">
+                title="انقر للتبديل بين احتساب الحصة وخصمها من الرصيد">
                 ${isDeducted 
                   ? `${UI_ICONS.scissors(11)} <span>خصم الحصة من الرصيد</span>` 
-                  : `${UI_ICONS.lock(11)} <span>حبس الحصة (لا تُخصم)</span>`}
+                  : `${UI_ICONS.lock(11)} <span>حصة محسوبة (لا تُخصم)</span>`}
               </button>
             ` : ''}
           </div>
@@ -8820,7 +8820,7 @@ ${lesson.summary ? `🛠️ المحاور المنجزة: ${lesson.summary}\n` 
     window.__quickAttDraft[studentId].deductSession = !window.__quickAttDraft[studentId].deductSession;
     renderQuickAttendanceStudents();
     const isDed = !!window.__quickAttDraft[studentId].deductSession;
-    showToast(isDed ? 'تم ضبط الغياب ليتم خصم الحصة من الرصيد' : 'تم حبس الحصة (لن يتم خصمها من رصيد التلميذ)', 'info');
+    showToast(isDed ? 'تم ضبط الغياب ليتم خصم الحصة من الرصيد' : 'تم اعتماد الحصة كحصة محسوبة (لن يتم خصمها من رصيد التلميذ)', 'info');
   }
   window.toggleQuickStudentDeduction = toggleQuickStudentDeduction;
 
@@ -8842,7 +8842,7 @@ ${lesson.summary ? `🛠️ المحاور المنجزة: ${lesson.summary}\n` 
       }
     });
     renderQuickAttendanceStudents();
-    showToast(status === 'present' ? 'تم تحديد جميع التلاميذ كحاضرين' : 'تم تحديد جميع التلاميذ كغائبين (حصص محبوسة)', 'info');
+    showToast(status === 'present' ? 'تم تحديد جميع التلاميذ كحاضرين' : 'تم تحديد جميع التلاميذ كغائبين (حصص محسوبة)', 'info');
   }
   window.setAllQuickAttendance = setAllQuickAttendance;
 
