@@ -1250,9 +1250,7 @@ ipcMain.on('print-receipt', (event, payload) => {
         <tr><th style="color:#dc2626;">المبلغ المستحق للدفع</th><td style="color:#dc2626; font-size:12px; font-weight:900; font-family:'JetBrains Mono', monospace;">${debtAmountNum.toLocaleString()} دج</td></tr>
       ` : ''}
       <tr><th>صلاحية الاشتراك</th><td style="color:${isUnpaid ? '#dc2626' : '#0284c7'}; font-weight:800;">${isUnpaid ? unpaidPeriodText : validityStr}</td></tr>
-      <tr><th>تاريخ استحقاق التجديد</th><td style="color:#d97706; font-weight:800; font-family:'JetBrains Mono', monospace;">${renewalDateStr}</td></tr>
       <tr><th>تاريخ العملية</th><td style="font-family:'JetBrains Mono', monospace;">${dateStr}</td></tr>
-      <tr><th>طريقة الدفع</th><td style="color:#0284c7; font-weight:800;">${isUnpaid ? 'غير مدفوع (دين معلق)' : payMethod}</td></tr>
       <tr><th>المبلغ المدفوع</th><td>${isUnpaid ? `<span style="color:#dc2626; font-weight:900; text-decoration:line-through;">0 دج (غير مدفوع)</span>` : `<span class="highlight-amount">${amountStr}</span>`}</td></tr>
       <tr><th>الرصيد والحصص</th><td>${balanceStr}</td></tr>
     </table>

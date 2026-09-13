@@ -3424,22 +3424,33 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const btnPrint = document.getElementById('rcptPrintBtn');
+    const btnPrintText = document.getElementById('rcptPrintBtnText');
     const btnSettle = document.getElementById('rcptSettlePaidBtn');
+    const settleBadge = document.getElementById('rcptSettleAmountBadge');
+
     if (isUnpaid) {
       if (btnPrint) {
-        btnPrint.textContent = 'طباعة إشعار دين (يبقى مديوناً)';
-        btnPrint.style.background = '#EF4444';
-        btnPrint.style.borderColor = '#DC2626';
+        btnPrint.className = 'receipt-action-btn receipt-action-btn--notice';
+        btnPrint.style.background = '';
+        btnPrint.style.borderColor = '';
+      }
+      if (btnPrintText) {
+        btnPrintText.textContent = 'طباعة إشعار دين';
       }
       if (btnSettle) {
         btnSettle.style.display = 'inline-flex';
-        btnSettle.textContent = `تسديد وشطب الدين (${debtAmount.toLocaleString()} دج) وطباعة وصل مدفوع`;
+      }
+      if (settleBadge) {
+        settleBadge.textContent = `${debtAmount.toLocaleString()} دج`;
       }
     } else {
       if (btnPrint) {
-        btnPrint.textContent = 'طباعة وصل تسديد (مدفوع بالكامل)';
-        btnPrint.style.background = '#0284C7';
-        btnPrint.style.borderColor = '#0284C7';
+        btnPrint.className = 'receipt-action-btn receipt-action-btn--primary';
+        btnPrint.style.background = '';
+        btnPrint.style.borderColor = '';
+      }
+      if (btnPrintText) {
+        btnPrintText.textContent = 'طباعة الوصل';
       }
       if (btnSettle) {
         btnSettle.style.display = 'none';

@@ -3403,16 +3403,8 @@
             <td id="rcptSubscriptionValidity" style="font-weight:700; color:#0284C7;">4 حصص (اشتراك شهري)</td>
           </tr>
           <tr>
-            <th>تاريخ استحقاق التجديد</th>
-            <td id="rcptRenewalDate" style="font-weight:700; color:#D97706; font-family:monospace;">03/10/2026</td>
-          </tr>
-          <tr>
             <th>تاريخ العملية</th>
             <td id="rcptDateTime" style="font-family:monospace;">18/08/2026 17:47</td>
-          </tr>
-          <tr>
-            <th>طريقة الدفع</th>
-            <td id="rcptMethod" style="color:#0284C7; font-weight:700;">نقداً (Cash)</td>
           </tr>
           <tr>
             <th>المبلغ المدفوع</th>
@@ -3431,12 +3423,37 @@
         </div>
       </div>
 
-      <div class="modal__actions" id="rcptModalActions" style="margin-top:14px; display:flex; gap:8px; flex-wrap:wrap;">
-        <button type="button" class="btn btn--outline" onclick="closeReceiptModal()" style="border-color:#D1D5DB; color:#374151;">إلغاء</button>
-        <button type="button" class="btn btn--primary" id="rcptPrintBtn" onclick="triggerAppPrint()" style="flex:1; background:#0284C7;">طباعة الوصل (Google Chrome)</button>
-        <button type="button" class="btn btn--small" id="rcptSettlePaidBtn" onclick="window.settleDebtAndPrintPaidReceipt()" style="display:none; background:#059669; color:#fff; font-weight:800; border:none; padding:8px 14px; border-radius:6px; cursor:pointer;">
-          تسديد وشطب الدين وطباعة وصل مدفوع بالكامل
+      <div class="receipt-actions-container" id="rcptModalActions">
+        <!-- Prominent Settle Button (Only shown when unpaid/debt) -->
+        <button type="button" class="receipt-action-btn receipt-action-btn--settle" id="rcptSettlePaidBtn" onclick="window.settleDebtAndPrintPaidReceipt()" style="display:none;">
+          <span class="settle-label-group">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+              <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+            <span>تسديد المستحقات وإصدار الوصل</span>
+          </span>
+          <span class="settle-price-badge" id="rcptSettleAmountBadge">0 دج</span>
         </button>
+
+        <!-- Standard / Secondary Action Row -->
+        <div class="receipt-actions-row">
+          <button type="button" class="receipt-action-btn receipt-action-btn--close" onclick="closeReceiptModal()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+            <span>إغلاق</span>
+          </button>
+          <button type="button" class="receipt-action-btn receipt-action-btn--primary" id="rcptPrintBtn" onclick="triggerAppPrint()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 6 2 18 2 18 9"></polyline>
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+              <rect x="6" y="14" width="12" height="8"></rect>
+            </svg>
+            <span id="rcptPrintBtnText">طباعة الوصل</span>
+          </button>
+        </div>
       </div>
     </div>
   </div>

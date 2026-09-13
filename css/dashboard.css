@@ -1689,6 +1689,125 @@ html[dir="ltr"] #toastContainer {
   color: #4B5563;
 }
 
+/* Premium POS Receipt Action Controls */
+.receipt-actions-container {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+.receipt-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1px solid transparent;
+  font-family: inherit;
+  outline: none;
+  user-select: none;
+  text-decoration: none;
+}
+
+/* Primary Settle & Pay Button */
+.receipt-action-btn--settle {
+  background: linear-gradient(135deg, #059669 0%, #10B981 100%);
+  color: #FFFFFF;
+  border-color: #059669;
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.25);
+  width: 100%;
+  justify-content: space-between;
+  padding: 11px 16px;
+}
+.receipt-action-btn--settle:hover {
+  background: linear-gradient(135deg, #047857 0%, #059669 100%);
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+  transform: translateY(-1px);
+}
+.receipt-action-btn--settle:active {
+  transform: translateY(0);
+}
+
+.receipt-action-btn--settle .settle-label-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.receipt-action-btn--settle .settle-price-badge {
+  background: rgba(255, 255, 255, 0.22);
+  color: #FFFFFF;
+  padding: 3px 9px;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  font-family: var(--font-mono, monospace);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Primary Print Button (Paid Receipt) */
+.receipt-action-btn--primary {
+  background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%);
+  color: #FFFFFF;
+  border-color: #0284C7;
+  box-shadow: 0 2px 8px rgba(2, 132, 199, 0.25);
+  flex: 1;
+}
+.receipt-action-btn--primary:hover {
+  background: linear-gradient(135deg, #0369A1 0%, #075985 100%);
+  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.35);
+  transform: translateY(-1px);
+}
+.receipt-action-btn--primary:active {
+  transform: translateY(0);
+}
+
+/* Secondary Notice Button (Print Unpaid/Debt Notice) */
+.receipt-action-btn--notice {
+  background: #FFF1F2;
+  color: #BE123C;
+  border: 1px solid #FECDD3;
+  flex: 1;
+}
+.receipt-action-btn--notice:hover {
+  background: #FFE4E6;
+  border-color: #FDA4AF;
+  color: #9F1239;
+  transform: translateY(-1px);
+}
+.receipt-action-btn--notice:active {
+  transform: translateY(0);
+}
+
+/* Secondary Subtle Cancel / Close Button */
+.receipt-action-btn--close {
+  background: #F8FAFC;
+  color: #475569;
+  border: 1px solid #CBD5E1;
+  padding: 9px 16px;
+}
+.receipt-action-btn--close:hover {
+  background: #F1F5F9;
+  color: #0F172A;
+  border-color: #94A3B8;
+}
+
+/* Secondary Button Row */
+.receipt-actions-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
 /* CR80 Standard Smart ID Badge (85.6mm x 54mm) - Premium Light Blue Edition */
 .id-card-modal-shell {
   max-width: 440px !important;
