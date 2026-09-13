@@ -551,6 +551,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const currentLang = document.documentElement.lang;
     if (currentLang !== 'ar') updateDashboardLanguage(currentLang);
   }
+  window.renderActiveView = renderActiveView;
 
   // ==========================================
   // 5. VIEW RENDERERS
@@ -1306,17 +1307,19 @@ document.addEventListener('DOMContentLoaded', () => {
     const hasExplicitDebt = !!(stuObj && (stuObj.hasDebt === true || stuObj.hasDebt === 'true' || Number(stuObj.debtAmount) > 0 || Number(stuObj.unpaidMonths) > 0 || Number(stuObj.unpaidSessions) > 0));
     if (hasExplicitDebt) {
       const debtMonths = Number(stuObj.unpaidMonths) || 0;
-      const debtSessions = Number(stuObj.unpaidSessions) || (debtMonths > 0 ? debtMonths * 4 : 4);
+      const debtSessions = (stuObj.unpaidSessions !== undefined && stuObj.unpaidSessions !== null && Number(stuObj.unpaidSessions) > 0)
+        ? Number(stuObj.unpaidSessions)
+        : (debtMonths > 0 ? debtMonths * 4 : 4);
       const fee = Number(stuObj.monthlyFee) || 5000;
       const perSession = Math.round(fee / 4);
-      const debtAmt = Number(stuObj.debtAmount) || (debtMonths > 0 ? debtMonths * fee : debtSessions * perSession);
+      const debtAmt = Number(stuObj.debtAmount) || (debtSessions * perSession);
       const noteStr = stuObj.debtNotes ? ` [ملاحظة: ${stuObj.debtNotes}]` : '';
 
       const payDate = lastPayment ? (parseBrainovaDate(lastPayment.paidAtIso || lastPayment.date) || now) : now;
       const diffMs = now.getTime() - payDate.getTime();
       const diffDays = Math.max(0, Math.floor(diffMs / (1000 * 60 * 60 * 24)));
 
-      const debtPeriodText = debtMonths > 0 ? `${debtMonths} شهر / ${debtSessions} حصص` : `${debtSessions} حصص`;
+      const debtPeriodText = debtMonths > 0 ? `${debtMonths} شهر (${debtSessions} حصص)` : `${debtSessions} حصص`;
 
       return {
         hasPayment: payments.length > 0,
@@ -1598,16 +1601,18 @@ document.addEventListener('DOMContentLoaded', () => {
       const actualAttendedCount = stuAtt.filter(a => a.status === 'present' || a.status === 'late').length;
       const heldAbsentCount = stuAtt.filter(a => a.status === 'absent' && (a.deductSession === false || a.freezeSession)).length;
 
-      const hasDebtStatus = !!(stu.hasDebt || Number(stu.debtAmount) > 0 || Number(stu.unpaidMonths) > 0 || Number(stu.unpaidSessions) > 0 || (stu.unpaidAttendedSessions && stu.unpaidAttendedSessions > 0));
-      const attendedUnpaid = (stu.unpaidAttendedSessions !== undefined && stu.unpaidAttendedSessions !== null && Number(stu.unpaidAttendedSessions) > 0)
-        ? Number(stu.unpaidAttendedSessions)
-        : (Number(stu.unpaidSessions) > 0 ? Number(stu.unpaidSessions) : (actualAttendedCount > 0 ? actualAttendedCount : (hasDebtStatus ? 1 : 0)));
-
+      const hasDebtStatus = !!(stu.hasDebt === true || stu.hasDebt === 'true' || Number(stu.debtAmount) > 0 || Number(stu.unpaidMonths) > 0 || (stu.unpaidSessions !== undefined && Number(stu.unpaidSessions) > 0) || (stu.unpaidAttendedSessions && Number(stu.unpaidAttendedSessions) > 0));
+      
       const dMonths = Number(stu.unpaidMonths) || 0;
-      const dSessions = Number(stu.unpaidSessions) || (dMonths > 0 ? dMonths * 4 : (attendedUnpaid || (hasDebtStatus ? 1 : 0)));
+      const dSessions = (stu.unpaidSessions !== undefined && stu.unpaidSessions !== null && Number(stu.unpaidSessions) > 0)
+        ? Number(stu.unpaidSessions)
+        : ((stu.unpaidAttendedSessions !== undefined && stu.unpaidAttendedSessions !== null && Number(stu.unpaidAttendedSessions) > 0)
+          ? Number(stu.unpaidAttendedSessions)
+          : (dMonths > 0 ? dMonths * 4 : (actualAttendedCount > 0 ? actualAttendedCount : (hasDebtStatus ? 1 : 0))));
+
       const fee = Number(stu.monthlyFee) || 5000;
       const perSession = Math.round(fee / 4);
-      const dAmt = Number(stu.debtAmount) || (dMonths > 0 ? dMonths * fee : dSessions * perSession) || Math.abs(balance);
+      const dAmt = Number(stu.debtAmount) || (dSessions * perSession) || (dMonths > 0 ? dMonths * fee : 0) || Math.abs(balance);
       const dText = stu.debtNotes || (dMonths > 0 ? `${dMonths} شهر` : `${dSessions} حصص`);
 
       let sessionsBadge = '';
@@ -1615,7 +1620,7 @@ document.addEventListener('DOMContentLoaded', () => {
         sessionsBadge = `
           <div style="display:flex; flex-direction:column; gap:4px; line-height:1.4;">
             <div style="color:#0284C7; font-weight:800; font-size:0.78rem; display:inline-flex; align-items:center; gap:5px;">
-              ${UI_ICONS.book(13)} درس ${attendedUnpaid} ${attendedUnpaid === 1 ? 'حصة' : (attendedUnpaid === 2 ? 'حصتين' : 'حصص')}
+              ${UI_ICONS.book(13)} درس ${dSessions} ${dSessions === 1 ? 'حصة' : (dSessions === 2 ? 'حصتين' : 'حصص')}
             </div>
             ${heldAbsentCount > 0 ? `
               <div style="color:#06B6D4; font-weight:700; font-size:0.74rem; display:inline-flex; align-items:center; gap:5px;">
@@ -1628,9 +1633,10 @@ document.addEventListener('DOMContentLoaded', () => {
           </div>
         `;
       } else if (sessions > 0) {
+        const activeBalance = balance > 0 ? balance : (sessions * perSession);
         sessionsBadge = `
           <div style="display:flex; flex-direction:column; gap:3px;">
-            <span class="payment-badge paid" style="background:rgba(16,185,129,0.14); color:#10B981; border:1px solid rgba(16,185,129,0.35); padding:3px 8px; border-radius:5px; font-weight:800; font-size:0.74rem; display:inline-flex; align-items:center; gap:5px;">${UI_ICONS.check(13)} ${sessions} حصص (${balance.toLocaleString()} دج)</span>
+            <span class="payment-badge paid" style="background:rgba(16,185,129,0.14); color:#10B981; border:1px solid rgba(16,185,129,0.35); padding:3px 8px; border-radius:5px; font-weight:800; font-size:0.74rem; display:inline-flex; align-items:center; gap:5px;">${UI_ICONS.check(13)} ${sessions} حصص (${activeBalance.toLocaleString()} دج)</span>
             ${heldAbsentCount > 0 ? `<span style="color:#06B6D4; font-size:0.72rem; font-weight:700; display:inline-flex; align-items:center; gap:4px;">${UI_ICONS.lock(11)} ${heldAbsentCount} غياب محبوس (محفوظ)</span>` : ''}
           </div>
         `;
@@ -2869,7 +2875,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const dAmtInput = document.getElementById('payDebtAmount');
     const dDescInput = document.getElementById('payDebtPeriodDesc');
 
-    if (source === 'months' || isMonths) {
+    if (source === 'months' || (isMonths && source !== 'sessions')) {
       const months = parseInt(mInput?.value, 10) || 1;
       const sessions = months * 4;
       if (sInput && source === 'months') sInput.value = sessions;
@@ -2880,15 +2886,18 @@ document.addEventListener('DOMContentLoaded', () => {
     } else {
       let defaultSessions = 4;
       if (stu) {
-        const allAtt = getData('brainova_attendance') || [];
-        const stuAtt = allAtt.filter(a => a.studentId === studentId || (stu.name && a.studentName === stu.name));
-        const actualAtt = stuAtt.filter(a => a.status === 'present' || a.status === 'late').length;
-        if (stu.unpaidAttendedSessions && Number(stu.unpaidAttendedSessions) > 0) defaultSessions = Number(stu.unpaidAttendedSessions);
-        else if (stu.unpaidSessions && Number(stu.unpaidSessions) > 0) defaultSessions = Number(stu.unpaidSessions);
-        else if (actualAtt > 0) defaultSessions = actualAtt;
+        if (stu.unpaidSessions && Number(stu.unpaidSessions) > 0) defaultSessions = Number(stu.unpaidSessions);
+        else if (stu.unpaidAttendedSessions && Number(stu.unpaidAttendedSessions) > 0) defaultSessions = Number(stu.unpaidAttendedSessions);
+        else {
+          const allAtt = getData('brainova_attendance') || [];
+          const stuAtt = allAtt.filter(a => a.studentId === studentId || (stu.name && a.studentName === stu.name));
+          const actualAtt = stuAtt.filter(a => a.status === 'present' || a.status === 'late').length;
+          if (actualAtt > 0) defaultSessions = actualAtt;
+        }
       }
-      const sessions = parseInt(sInput?.value, 10) || defaultSessions;
-      const months = Math.max(1, Math.floor(sessions / 4));
+      const rawSessions = parseInt(sInput?.value, 10);
+      const sessions = isNaN(rawSessions) ? defaultSessions : Math.max(1, rawSessions);
+      const months = Math.floor(sessions / 4);
       if (mInput && source === 'sessions') mInput.value = months;
       if (dAmtInput) dAmtInput.value = sessions * perSession;
       if (dDescInput && (!dDescInput.value || dDescInput.value.includes('حصص') || dDescInput.value.includes('شهر'))) {
@@ -3005,13 +3014,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const feePerMonth = Number(stu.monthlyFee) || 5000;
     const perSession = Math.round(feePerMonth / 4);
 
-    const hasDebt = !!(stu.hasDebt || Number(stu.debtAmount) > 0 || Number(stu.unpaidSessions) > 0 || Number(stu.unpaidMonths) > 0 || (stu.unpaidAttendedSessions && stu.unpaidAttendedSessions > 0));
-    const attendedUnpaid = (stu.unpaidAttendedSessions !== undefined && stu.unpaidAttendedSessions !== null && Number(stu.unpaidAttendedSessions) > 0)
-      ? Number(stu.unpaidAttendedSessions)
-      : (Number(stu.unpaidSessions) > 0 ? Number(stu.unpaidSessions) : (actualAttended > 0 ? actualAttended : (hasDebt ? 1 : 0)));
+    const hasDebt = !!(stu.hasDebt === true || stu.hasDebt === 'true' || Number(stu.debtAmount) > 0 || Number(stu.unpaidSessions) > 0 || Number(stu.unpaidMonths) > 0 || (stu.unpaidAttendedSessions && stu.unpaidAttendedSessions > 0));
+    const targetDebtSessions = (stu.unpaidSessions !== undefined && stu.unpaidSessions !== null && Number(stu.unpaidSessions) > 0)
+      ? Number(stu.unpaidSessions)
+      : ((stu.unpaidAttendedSessions !== undefined && stu.unpaidAttendedSessions !== null && Number(stu.unpaidAttendedSessions) > 0)
+        ? Number(stu.unpaidAttendedSessions)
+        : (actualAttended > 0 ? actualAttended : (hasDebt ? 4 : 4)));
 
-    const dAmt = Number(stu.debtAmount) || (attendedUnpaid * perSession);
-    const dMonths = Number(stu.unpaidMonths) || Math.floor(attendedUnpaid / 4);
+    const dMonths = Number(stu.unpaidMonths) || Math.floor(targetDebtSessions / 4);
+    const dAmt = Number(stu.debtAmount) || (targetDebtSessions * perSession);
 
     // Pre-populate debt fields for debt mode
     const debtSessionsInput = document.getElementById('payDebtSessionsInput');
@@ -3019,10 +3030,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const debtAmountInput = document.getElementById('payDebtAmount');
     const debtDescInput = document.getElementById('payDebtPeriodDesc');
 
-    if (debtSessionsInput) debtSessionsInput.value = attendedUnpaid;
-    if (debtMonthsInput) debtMonthsInput.value = Math.max(1, dMonths || 1);
+    if (debtSessionsInput) debtSessionsInput.value = targetDebtSessions;
+    if (debtMonthsInput) debtMonthsInput.value = Math.max(0, dMonths);
     if (debtAmountInput) debtAmountInput.value = dAmt;
-    if (debtDescInput) debtDescInput.value = stu.debtNotes || (dMonths > 0 ? `اشتراك ${dMonths} شهر (${attendedUnpaid} حصص غير مسددة)` : `${attendedUnpaid} حصص تدريبية غير مسددة`);
+    if (debtDescInput) debtDescInput.value = stu.debtNotes || (dMonths > 0 ? `اشتراك ${dMonths} شهر (${targetDebtSessions} حصص غير مسددة)` : `${targetDebtSessions} حصص تدريبية غير مسددة`);
   };
 
   window.submitRecordPayment = function(e) {
@@ -3056,8 +3067,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (mode === 'debt') {
       // CASE 1: UNPAID / DEBT NOTICE RECEIPT
-      const debtSessions = parseInt(document.getElementById('payDebtSessionsInput')?.value, 10) || (stu.unpaidAttendedSessions || stu.unpaidSessions || 1);
-      const debtMonths = parseInt(document.getElementById('payDebtMonthsInput')?.value, 10) || 1;
+      const debtSessions = parseInt(document.getElementById('payDebtSessionsInput')?.value, 10) || (stu.unpaidSessions || stu.unpaidAttendedSessions || 4);
+      const isMonthsChoice = document.getElementById('debtChoiceMonths')?.checked;
+      const debtMonths = isMonthsChoice ? (parseInt(document.getElementById('payDebtMonthsInput')?.value, 10) || 1) : Math.floor(debtSessions / 4);
       const debtAmount = parseInt(document.getElementById('payDebtAmount')?.value, 10) || (debtSessions * Math.round((Number(stu.monthlyFee) || 5000) / 4));
       const periodDesc = document.getElementById('payDebtPeriodDesc')?.value.trim() || `${debtSessions} حصص درسها الطالب ولم تسدد`;
 
@@ -3574,10 +3586,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const sessionsRemaining = Number(stu.sessionsRemaining) || 0;
     const fee = Number(stu.monthlyFee) || 5000;
     const perSession = Math.round(fee / 4);
-
-    const hasDebtStatus = !!(stu.hasDebt || Number(stu.debtAmount) > 0 || Number(stu.unpaidMonths) > 0 || Number(stu.unpaidSessions) > 0 || (stu.unpaidAttendedSessions && stu.unpaidAttendedSessions > 0));
+    const hasDebtStatus = !!(stu.hasDebt === true || stu.hasDebt === 'true' || Number(stu.debtAmount) > 0 || Number(stu.unpaidMonths) > 0 || (stu.unpaidSessions !== undefined && Number(stu.unpaidSessions) > 0) || (stu.unpaidAttendedSessions && Number(stu.unpaidAttendedSessions) > 0));
     const dMonths = Number(stu.unpaidMonths) || 0;
-    const unpaidDebtSessions = Number(stu.unpaidSessions) || (dMonths > 0 ? dMonths * 4 : (stu.unpaidAttendedSessions || (hasDebtStatus ? (attendedCount || 0) : 0)));
+    const unpaidDebtSessions = (stu.unpaidSessions !== undefined && stu.unpaidSessions !== null && Number(stu.unpaidSessions) > 0)
+      ? Number(stu.unpaidSessions)
+      : (dMonths > 0 ? dMonths * 4 : ((stu.unpaidAttendedSessions && Number(stu.unpaidAttendedSessions) > 0) ? Number(stu.unpaidAttendedSessions) : (hasDebtStatus ? (attendedCount || 1) : 0)));
     const debtAmount = Number(stu.debtAmount) || (unpaidDebtSessions * perSession) || Math.abs(balance);
 
     const timeline = getStudentPaymentTimeline(studentId, stu, allPayments);
@@ -3709,7 +3722,7 @@ document.addEventListener('DOMContentLoaded', () => {
               مستحقات مالية معلقة — تأخر في دفع الاشتراك
             </div>
             <div class="dossier-debt-text">
-              درس الطالب <strong>${attendedCount || stu.unpaidAttendedSessions || unpaidDebtSessions} حصص تدريبية</strong> دون تسديد مسبق. إجمالي المبلغ المستحق للدفع: <strong style="color:#FFF; font-family:var(--font-mono);">${debtAmount.toLocaleString()} دج</strong>.
+              درس الطالب <strong>${unpaidDebtSessions} حصص تدريبية</strong> دون تسديد مسبق. إجمالي المبلغ المستحق للدفع: <strong style="color:#FFF; font-family:var(--font-mono);">${debtAmount.toLocaleString()} دج</strong>.
               ${stu.debtNotes ? `<div style="margin-top:4px; color:#E2E8F0; font-size:0.75rem;">${UI_ICONS.edit(11)} ملاحظات الولي / الإدارة: <em>${stu.debtNotes}</em></div>` : ''}
             </div>
           </div>
@@ -10457,26 +10470,33 @@ ${lesson.summary ? `🛠️ المحاور المنجزة: ${lesson.summary}\n` 
     if (renewalInput) renewalInput.value = renewalVal;
 
     // Debt fields setup
-    const hasDebt = !!(stu.hasDebt === true || stu.hasDebt === 'true' || Number(stu.debtAmount) > 0 || Number(stu.unpaidMonths) > 0 || Number(stu.unpaidSessions) > 0);
+    const hasDebt = !!(stu.hasDebt === true || stu.hasDebt === 'true' || Number(stu.debtAmount) > 0 || Number(stu.unpaidMonths) > 0 || Number(stu.unpaidSessions) > 0 || (stu.unpaidAttendedSessions && Number(stu.unpaidAttendedSessions) > 0));
     const hasDebtCb = document.getElementById('editStudentHasDebt');
     if (hasDebtCb) hasDebtCb.checked = hasDebt;
 
     const debtFields = document.getElementById('editStudentDebtFields');
     if (debtFields) debtFields.style.display = hasDebt ? 'block' : 'none';
 
-    const unpaidMonthsEl = document.getElementById('editStudentUnpaidMonths');
-    if (unpaidMonthsEl) {
-      unpaidMonthsEl.value = (stu.unpaidMonths !== undefined && stu.unpaidMonths !== null) ? stu.unpaidMonths : (hasDebt ? 0 : 0);
-    }
-
     const unpaidSessionsEl = document.getElementById('editStudentUnpaidSessions');
     if (unpaidSessionsEl) {
-      if (stu.unpaidSessions !== undefined && stu.unpaidSessions !== null) {
-        unpaidSessionsEl.value = stu.unpaidSessions;
+      if (stu.unpaidSessions !== undefined && stu.unpaidSessions !== null && Number(stu.unpaidSessions) > 0) {
+        unpaidSessionsEl.value = Number(stu.unpaidSessions);
+      } else if (stu.unpaidAttendedSessions && Number(stu.unpaidAttendedSessions) > 0) {
+        unpaidSessionsEl.value = Number(stu.unpaidAttendedSessions);
       } else if (stu.unpaidMonths && Number(stu.unpaidMonths) > 0) {
-        unpaidSessionsEl.value = stu.unpaidMonths * 4;
+        unpaidSessionsEl.value = Number(stu.unpaidMonths) * 4;
       } else {
         unpaidSessionsEl.value = 4;
+      }
+    }
+
+    const unpaidMonthsEl = document.getElementById('editStudentUnpaidMonths');
+    if (unpaidMonthsEl) {
+      if (stu.unpaidMonths !== undefined && stu.unpaidMonths !== null) {
+        unpaidMonthsEl.value = Number(stu.unpaidMonths);
+      } else {
+        const curSessions = Number(unpaidSessionsEl ? unpaidSessionsEl.value : 4);
+        unpaidMonthsEl.value = Math.floor(curSessions / 4);
       }
     }
 
@@ -10484,14 +10504,11 @@ ${lesson.summary ? `🛠️ المحاور المنجزة: ${lesson.summary}\n` 
     const perSession = Math.round(fee / 4);
     const debtAmountEl = document.getElementById('editStudentDebtAmount');
     if (debtAmountEl) {
+      const curSessions = Number(unpaidSessionsEl ? unpaidSessionsEl.value : 4);
       if (stu.debtAmount !== undefined && stu.debtAmount !== null && Number(stu.debtAmount) > 0) {
         debtAmountEl.value = Number(stu.debtAmount);
-      } else if (stu.unpaidMonths && Number(stu.unpaidMonths) > 0) {
-        debtAmountEl.value = Number(stu.unpaidMonths) * fee;
-      } else if (stu.unpaidSessions && Number(stu.unpaidSessions) > 0) {
-        debtAmountEl.value = Number(stu.unpaidSessions) * perSession;
       } else {
-        debtAmountEl.value = fee;
+        debtAmountEl.value = curSessions * perSession;
       }
     }
 
@@ -10529,8 +10546,10 @@ ${lesson.summary ? `🛠️ المحاور المنجزة: ${lesson.summary}\n` 
     const months = parseInt(document.getElementById('editStudentUnpaidMonths')?.value, 10) || 0;
     const debtInput = document.getElementById('editStudentDebtAmount');
     const sessionsInput = document.getElementById('editStudentUnpaidSessions');
-    if (sessionsInput) sessionsInput.value = months * 4;
-    if (debtInput) debtInput.value = months * fee;
+    if (months > 0) {
+      if (sessionsInput) sessionsInput.value = months * 4;
+      if (debtInput) debtInput.value = months * fee;
+    }
   };
 
   window.recalcEditStudentDebtAmount = function() {
@@ -10625,8 +10644,14 @@ ${lesson.summary ? `🛠️ المحاور المنجزة: ${lesson.summary}\n` 
     stu.startTime = document.getElementById('editStudentStartTime').value || '14:00';
     stu.endTime = document.getElementById('editStudentEndTime').value || '16:00';
     stu.sessionTime = `${stu.startTime} - ${stu.endTime}`;
-    stu.sessionsRemaining = Math.max(0, parseInt(document.getElementById('editStudentSessionsRemaining').value, 10) || 0);
+
+    // Accurately save remaining active sessions
+    const rawSessionsRemaining = parseInt(document.getElementById('editStudentSessionsRemaining').value, 10);
+    stu.sessionsRemaining = isNaN(rawSessionsRemaining) ? 0 : Math.max(0, rawSessionsRemaining);
     stu.monthlyFee = Math.max(0, parseInt(document.getElementById('editStudentMonthlyFee').value, 10) || 5000);
+
+    const fee = Number(stu.monthlyFee) || 5000;
+    const perSession = Math.round(fee / 4);
 
     // Save Renewal Date accurately
     const renewalInput = document.getElementById('editStudentNextRenewalDate');
@@ -10649,15 +10674,16 @@ ${lesson.summary ? `🛠️ المحاور المنجزة: ${lesson.summary}\n` 
     const hasDebtCb = document.getElementById('editStudentHasDebt');
     if (hasDebtCb && hasDebtCb.checked) {
       stu.hasDebt = true;
-      stu.unpaidSessions = parseInt(document.getElementById('editStudentUnpaidSessions')?.value, 10) || 0;
+      const rawUnpaidS = parseInt(document.getElementById('editStudentUnpaidSessions')?.value, 10);
+      stu.unpaidSessions = isNaN(rawUnpaidS) ? 4 : Math.max(1, rawUnpaidS);
+      stu.unpaidAttendedSessions = stu.unpaidSessions; // Sync counts so badges never mismatch or differ by 1!
       const parsedM = parseInt(document.getElementById('editStudentUnpaidMonths')?.value, 10);
       stu.unpaidMonths = isNaN(parsedM) ? Math.floor(stu.unpaidSessions / 4) : parsedM;
-      const fee = Number(stu.monthlyFee) || 5000;
-      const perSession = Math.round(fee / 4);
+      
       const userDebtAmt = parseInt(document.getElementById('editStudentDebtAmount')?.value, 10);
       stu.debtAmount = (!isNaN(userDebtAmt) && userDebtAmt > 0)
         ? userDebtAmt
-        : (stu.unpaidMonths > 0 ? (stu.unpaidMonths * fee) : (stu.unpaidSessions * perSession));
+        : (stu.unpaidSessions * perSession);
       stu.debtNotes = document.getElementById('editStudentDebtNotes')?.value.trim() || '';
       stu.balance = -Math.abs(stu.debtAmount);
     } else {
@@ -10665,10 +10691,9 @@ ${lesson.summary ? `🛠️ المحاور المنجزة: ${lesson.summary}\n` 
       stu.debtAmount = 0;
       stu.unpaidMonths = 0;
       stu.unpaidSessions = 0;
+      stu.unpaidAttendedSessions = 0; // Clear any old attended debt counter!
       stu.debtNotes = '';
-      if (stu.balance < 0) {
-        stu.balance = 0;
-      }
+      stu.balance = stu.sessionsRemaining * perSession; // Active balance matches remaining sessions!
     }
 
     saveData('brainova_students', students);

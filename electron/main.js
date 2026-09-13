@@ -10,6 +10,13 @@ const QRCode = require('qrcode');
 const whatsappBot = require('./whatsapp-bot');
 const cloudSync = require('./cloudSync');
 
+// Windows 10 & 11 Enterprise Compatibility Configuration
+if (process.platform === 'win32') {
+  app.setAppUserModelId('com.brainova.robotics');
+  app.commandLine.appendSwitch('disable-features', 'HardwareMediaKeyHandling');
+  app.commandLine.appendSwitch('high-dpi-support', '1');
+}
+
 // Global crash guards
 process.on('uncaughtException', (err) => {
   console.error('[Brainova Uncaught Exception]:', err);
@@ -492,7 +499,6 @@ function createMain(splash) {
     center:   true,
     show: false,
     frame: false,
-    titleBarStyle: 'hidden',
     transparent: false,
     backgroundColor: '#070D19',
     icon: path.join(__dirname, '..', 'assets', 'images', 'robot.png'),
@@ -1274,8 +1280,17 @@ ipcMain.on('print-receipt', (event, payload) => {
     fs.writeFileSync(tempFile, receiptHtml, 'utf8');
 
     const fileUrl = 'file:///' + tempFile.replace(/\\/g, '/');
-    console.log('[Brainova] Launching Google Chrome Print for:', fileUrl);
-    shell.openExternal(fileUrl);
+    console.log('[Brainova] Launching Browser Print for:', fileUrl);
+    if (typeof shell.openPath === 'function') {
+      shell.openPath(tempFile).then(err => {
+        if (err) {
+          console.warn('[Brainova] shell.openPath fallback to openExternal:', err);
+          shell.openExternal(fileUrl);
+        }
+      }).catch(() => shell.openExternal(fileUrl));
+    } else {
+      shell.openExternal(fileUrl);
+    }
   } catch (err) {
     console.error('[Brainova Print Receipt Error]:', err);
   }
@@ -1291,7 +1306,16 @@ ipcMain.on('print-document', (event, payload) => {
     fs.writeFileSync(tempFile, html, 'utf8');
     const fileUrl = 'file:///' + tempFile.replace(/\\/g, '/');
     console.log('[Brainova] Opening Printable Document in Browser/Printer:', fileUrl);
-    shell.openExternal(fileUrl);
+    if (typeof shell.openPath === 'function') {
+      shell.openPath(tempFile).then(err => {
+        if (err) {
+          console.warn('[Brainova] shell.openPath fallback to openExternal:', err);
+          shell.openExternal(fileUrl);
+        }
+      }).catch(() => shell.openExternal(fileUrl));
+    } else {
+      shell.openExternal(fileUrl);
+    }
   } catch (err) {
     console.error('[Brainova Print Document Error]:', err);
   }
@@ -1587,20 +1611,4 @@ ipcMain.handle('whatsapp-get-ai-settings', async () => {
 
 ipcMain.handle('whatsapp-get-chat-logs', async () => {
   return whatsappBot.getChatLogs();
-});
-
-// ── IPC: REMOTE LICENSE & FLEET CONTROL DIRECTIVES ──────────────────────────
-ipcMain.handle('check-remote-license-now', async () => {
-  try {
-    if (cloudSync && typeof cloudSync.pollDirectives === 'function') {
-      await cloudSync.pollDirectives();
-    }
-    return { ok: true, commands: store.get('brainova_remote_commands') || {} };
-  } catch (e) {
-    return { ok: false, error: e.message };
-  }
-});
-
-ipcMain.on('get-remote-license-sync', (event) => {
-  event.returnValue = store.get('brainova_remote_commands') || {};
 });
