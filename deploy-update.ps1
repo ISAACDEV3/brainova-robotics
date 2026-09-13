@@ -44,9 +44,14 @@ if (-not $env:GH_TOKEN) {
     }
 }
 
+# Ensure proxy is set if local tunnel is active
+if (-not $env:https_proxy) {
+    $env:https_proxy = "http://127.0.0.1:18888"
+}
+
 Write-Host "[*] Committing and pushing source code to GitHub..." -ForegroundColor Cyan
 git add .
-git commit -m "chore: release v$newVer with Friday schedule sync, payment receipts and startup HQ snapshot" --allow-empty
+git commit -m "chore: release v$newVer with Windows 10 support and student sessions fixes" --allow-empty
 git push origin main
 Write-Host "[+] Source code pushed to GitHub repository!" -ForegroundColor Green
 
