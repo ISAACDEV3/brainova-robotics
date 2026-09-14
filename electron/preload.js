@@ -56,7 +56,9 @@ contextBridge.exposeInMainWorld('electronAPI', {
   // ── Auto Updates
   checkForUpdates: () => ipcRenderer.send('check-for-updates'),
   onUpdateAvailable: (callback) => ipcRenderer.on('update-available', (_, ver) => callback(ver)),
+  onUpdateNotAvailable: (callback) => ipcRenderer.on('update-not-available', (_, ver) => callback(ver)),
   onUpdateDownloaded: (callback) => ipcRenderer.on('update-downloaded', (_, ver) => callback(ver)),
+  onUpdateError: (callback) => ipcRenderer.on('update-error', (_, err) => callback(err)),
 
   // ── WhatsApp Automation Bot (Zero-Click + AI Receptionist)
   whatsapp: {

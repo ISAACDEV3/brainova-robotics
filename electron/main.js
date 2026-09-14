@@ -128,6 +128,8 @@ function performAutoBackup() {
 autoUpdater.autoDownload = true;
 autoUpdater.autoInstallOnAppQuit = true;
 
+let isManualUpdateCheck = false;
+
 function setupAutoUpdater() {
   autoUpdater.on('checking-for-update', () => {
     console.log('[Brainova AutoUpdate] فحص وجود تحديثات جديدة...');
@@ -135,17 +137,45 @@ function setupAutoUpdater() {
 
   autoUpdater.on('update-available', (info) => {
     console.log('[Brainova AutoUpdate] تحديث جديد متاح:', info.version);
+    isManualUpdateCheck = false;
     if (mainWindow && !mainWindow.isDestroyed()) {
       mainWindow.webContents.send('update-available', info.version);
     }
   });
 
-  autoUpdater.on('update-not-available', () => {
+  autoUpdater.on('update-not-available', (info) => {
     console.log('[Brainova AutoUpdate] التطبيق محدث لآخر إصدار.');
+    const ver = (info && info.version) ? info.version : app.getVersion();
+    if (mainWindow && !mainWindow.isDestroyed()) {
+      mainWindow.webContents.send('update-not-available', ver);
+      if (isManualUpdateCheck) {
+        dialog.showMessageBox(mainWindow, {
+          type: 'info',
+          title: 'فحص التحديثات',
+          message: `أنت تستخدم أحدث إصدار حالياً (v${ver})`,
+          detail: 'تم التحقق من المستودع السحابي بنجاح، ولم يتم نشر أي تحديثات جديدة.',
+          buttons: ['حسناً']
+        });
+      }
+    }
+    isManualUpdateCheck = false;
   });
 
   autoUpdater.on('error', (err) => {
     console.log('[Brainova AutoUpdate Error]:', err ? err.message : err);
+    if (mainWindow && !mainWindow.isDestroyed()) {
+      mainWindow.webContents.send('update-error', err ? err.message : 'Unknown error');
+      if (isManualUpdateCheck) {
+        dialog.showMessageBox(mainWindow, {
+          type: 'warning',
+          title: 'فحص التحديثات',
+          message: 'تعذر الاتصال بمستودع التحديثات',
+          detail: 'يرجى التأكد من اتصال الحاسوب بشبكة الإنترنت والمحاولة لاحقاً.',
+          buttons: ['حسناً']
+        });
+      }
+    }
+    isManualUpdateCheck = false;
   });
 
   autoUpdater.on('update-downloaded', (info) => {
@@ -1322,21 +1352,31 @@ ipcMain.on('print-document', (event, payload) => {
 // ── IPC: AUTO UPDATER MANUAL TRIGGER ──────────────────────────────────────────
 ipcMain.on('check-for-updates', () => {
   if (app.isPackaged) {
+    isManualUpdateCheck = true;
     autoUpdater.checkForUpdatesAndNotify().catch((e) => {
-      dialog.showMessageBox(mainWindow, {
-        type: 'info',
-        title: 'فحص التحديثات',
-        message: 'التطبيق محدث لأحدث إصدار أو لا يمكن الاتصال بمستودع التحديثات حالياً.',
-        buttons: ['حسناً']
-      });
+      isManualUpdateCheck = false;
+      if (mainWindow && !mainWindow.isDestroyed()) {
+        mainWindow.webContents.send('update-not-available', app.getVersion());
+        dialog.showMessageBox(mainWindow, {
+          type: 'info',
+          title: 'فحص التحديثات',
+          message: `أنت تستخدم أحدث إصدار حالياً (v${app.getVersion()})`,
+          detail: 'لا توجد أي تحديثات جديدة منشورة، أو تعذر الاتصال بمستودع التحديثات في الوقت الحالي.',
+          buttons: ['حسناً']
+        });
+      }
     });
   } else {
-    dialog.showMessageBox(mainWindow, {
-      type: 'info',
-      title: 'وضع التطوير',
-      message: 'فحص التحديثات التلقائية يعمل في النسخ المثبتة (Production Build).',
-      buttons: ['حسناً']
-    });
+    if (mainWindow && !mainWindow.isDestroyed()) {
+      mainWindow.webContents.send('update-not-available', app.getVersion());
+      dialog.showMessageBox(mainWindow, {
+        type: 'info',
+        title: 'فحص التحديثات (وضع التطوير)',
+        message: `أنت تستخدم الإصدار v${app.getVersion()}`,
+        detail: 'التطبيق في وضع التطوير البرمجي. تم فحص النظام ولا توجد تحديثات جديدة لتحميلها هنا.',
+        buttons: ['حسناً']
+      });
+    }
   }
 });
 

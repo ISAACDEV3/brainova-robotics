@@ -41,18 +41,20 @@ if (-not $env:GH_TOKEN) {
     $remoteUrl = git config --get remote.origin.url
     if ($remoteUrl -match 'ghp_[a-zA-Z0-9]+') {
         $env:GH_TOKEN = $matches[0]
+        $env:GITHUB_TOKEN = $matches[0]
     }
 }
 
-# Ensure proxy is set if local tunnel is active
-if (-not $env:https_proxy) {
-    $env:https_proxy = "http://127.0.0.1:18888"
-}
+# Ensure proxy is set for both environment and git
+$env:https_proxy = "http://127.0.0.1:18888"
+$env:http_proxy = "http://127.0.0.1:18888"
+git config http.proxy "http://127.0.0.1:18888"
 
 Write-Host "[*] Committing and pushing source code to GitHub..." -ForegroundColor Cyan
 git add .
-git commit -m "chore: release v$newVer with Windows 10 support and student sessions fixes" --allow-empty
+git commit -m "chore: release v$newVer with compact groups layout and double absence follow-up system" --allow-empty
 git push origin main
+git config --unset http.proxy
 Write-Host "[+] Source code pushed to GitHub repository!" -ForegroundColor Green
 
 Write-Host "[*] Cleaning old version binaries from dist..." -ForegroundColor Cyan

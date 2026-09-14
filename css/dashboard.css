@@ -606,6 +606,27 @@ html[dir="ltr"] .main-content {
   margin-bottom: 20px;
 }
 
+/* High-Density Responsive Grid for Groups */
+.groups-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.group-card-compact {
+  padding: 12px 14px !important;
+  gap: 8px !important;
+  border-color: rgba(255, 255, 255, 0.08);
+  background: var(--bg-card);
+  transition: border-color var(--ease-fast), transform var(--ease-fast), box-shadow var(--ease-fast);
+}
+
+.group-card-compact:hover {
+  border-color: rgba(2, 132, 199, 0.4) !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3) !important;
+}
+
 .dash-analytics-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1368,6 +1389,29 @@ tr.att-row-late,
   padding: 2px 8px;
   border-radius: 10px;
   display: inline-block;
+}
+
+/* ── Double Absence & Administrative Follow-up Styles ── */
+.badge-status-double-absent {
+  background: rgba(220, 38, 38, 0.18) !important;
+  color: #F87171 !important;
+  border: 1px solid rgba(239, 68, 68, 0.5) !important;
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.double-absence-alert-box {
+  background: linear-gradient(145deg, rgba(220, 38, 38, 0.08) 0%, rgba(15, 23, 42, 0.95) 100%);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  border-right: 4px solid #EF4444;
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin-bottom: 16px;
 }
 
 /* ── Retention & Risk Radar Styles ── */

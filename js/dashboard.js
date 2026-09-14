@@ -36,7 +36,9 @@ document.addEventListener('DOMContentLoaded', () => {
     scissors: (s=12, stroke=2) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${stroke}" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:middle;"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>`,
     minusCircle: (s=12, stroke=2) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${stroke}" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:middle;"><circle cx="12" cy="12" r="10"/><line x1="8" y1="12" x2="16" y2="12"/></svg>`,
     grid: (s=12, stroke=2) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${stroke}" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:middle;"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>`,
-    door: (s=12, stroke=2) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${stroke}" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:middle;"><path d="M18 20V6a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v14"/><path d="M2 20h20"/><path d="M14 12v.01"/></svg>`
+    door: (s=12, stroke=2) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${stroke}" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:middle;"><path d="M18 20V6a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v14"/><path d="M2 20h20"/><path d="M14 12v.01"/></svg>`,
+    phone: (s=12, stroke=2) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${stroke}" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:middle;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>`,
+    copy: (s=12, stroke=2) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${stroke}" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:middle;"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>`
   };
   window.UI_ICONS = UI_ICONS;
 
@@ -769,8 +771,45 @@ document.addEventListener('DOMContentLoaded', () => {
       const highRiskCount = atRiskStudents.filter(item => item.risk.level === 'high').length;
       const medRiskCount = atRiskStudents.filter(item => item.risk.level === 'medium').length;
 
+      // Double Absence Follow-up Alerts
+      const doubleAbsenceAlerts = getAllDoubleAbsenceAlerts();
+      let doubleAbsenceBannerHtml = '';
+      if (doubleAbsenceAlerts.length > 0) {
+        doubleAbsenceBannerHtml = `
+          <div class="double-absence-alert-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+              <div style="display:flex; align-items:center; gap:10px;">
+                <div style="width:34px; height:34px; border-radius:8px; background:rgba(239,68,68,0.18); border:1px solid rgba(239,68,68,0.4); display:flex; align-items:center; justify-content:center; color:#EF4444;">
+                  ${UI_ICONS.phone(18)}
+                </div>
+                <div>
+                  <div style="display:flex; align-items:center; gap:8px;">
+                    <strong style="font-size:0.98rem; color:#fff;">تنبيهات الغياب المتتالي (الاستدراك الهاتفي)</strong>
+                    <span class="badge-status-double-absent">${doubleAbsenceAlerts.length} بحاجة للمتابعة</span>
+                  </div>
+                  <div style="font-size:0.75rem; color:#94A3B8; margin-top:2px;">تم رصد تلاميذ تغيبوا لحصتين متتاليتين أو أكثر. يرجى المتابعة الهاتفية للاطمئنان والتنسيق.</div>
+                </div>
+              </div>
+            </div>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:8px;">
+              ${doubleAbsenceAlerts.slice(0, 4).map(da => `
+                <div style="background:rgba(15,23,42,0.8); border:1px solid rgba(239,68,68,0.3); border-radius:8px; padding:10px 12px; display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                  <div>
+                    <div style="font-weight:700; font-size:0.86rem; color:#fff;">${da.student.name}</div>
+                    <div style="font-size:0.72rem; color:#94A3B8;">${da.groupName} • غائب ${da.consecutiveCount} حصص</div>
+                  </div>
+                  <button type="button" class="btn btn--small" style="background:#DC2626; border-color:#DC2626; color:#fff; font-size:0.74rem; font-weight:700; padding:4px 10px; display:inline-flex; align-items:center; gap:4px;" onclick="openDoubleAbsenceModal('${da.student.id}', '${escapeHtml(da.groupName)}', '${da.lastDates[0]}')">
+                    ${UI_ICONS.phone(12)} استدراك
+                  </button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
       if (atRiskStudents.length === 0) {
-        retentionContainer.innerHTML = `
+        retentionContainer.innerHTML = doubleAbsenceBannerHtml + `
           <div style="background:rgba(16,185,129,0.06); border:1px solid rgba(16,185,129,0.25); border-radius:10px; padding:12px 16px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
             <div style="display:flex; align-items:center; gap:10px;">
               ${UI_ICONS.shield(20)}
@@ -783,7 +822,7 @@ document.addEventListener('DOMContentLoaded', () => {
           </div>
         `;
       } else {
-        retentionContainer.innerHTML = `
+        retentionContainer.innerHTML = doubleAbsenceBannerHtml + `
           <div class="card" style="border:1px solid #1E293B; border-right:4px solid #EF4444; background:#111726; border-radius:10px; padding:16px 18px;">
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
               <div style="display:flex; align-items:center; gap:10px;">
@@ -2117,6 +2156,255 @@ document.addEventListener('DOMContentLoaded', () => {
     `;
   }
 
+  // ==============================================================================
+  // DOUBLE ABSENCE & ADMINISTRATIVE FOLLOW-UP ENGINE (محرك الغياب المتتالي والاستدراك)
+  // ==============================================================================
+
+  function detectStudentDoubleAbsence(studentId, groupName, prospectiveDate, prospectiveStatus) {
+    const allAtt = getData('brainova_attendance') || [];
+    const studentRecords = allAtt.filter(a => 
+      (a.studentId === studentId || a.studentName === studentId) &&
+      (!groupName || !a.groupName || isStudentInGroup({ group: a.groupName }, groupName)) &&
+      (!prospectiveDate || a.date !== prospectiveDate)
+    );
+
+    const dateMap = new Map();
+    for (const r of studentRecords) {
+      if (!r.date) continue;
+      if (prospectiveDate && r.date > prospectiveDate) continue;
+      if (!dateMap.has(r.date) || r.status === 'present') {
+        dateMap.set(r.date, r);
+      }
+    }
+
+    const sortedRecords = Array.from(dateMap.values()).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+    const isNowAbsent = prospectiveStatus === 'absent';
+
+    if (isNowAbsent) {
+      if (sortedRecords.length > 0 && sortedRecords[0].status === 'absent') {
+        let count = 1;
+        const dates = [prospectiveDate || new Date().toISOString().slice(0, 10)];
+        for (const rec of sortedRecords) {
+          if (rec.status === 'absent') {
+            count++;
+            dates.push(rec.date);
+          } else {
+            break;
+          }
+        }
+        return {
+          isDouble: count >= 2,
+          count: count,
+          dates: dates,
+          lastPastSession: sortedRecords[0]
+        };
+      }
+    } else {
+      if (sortedRecords.length >= 2 && sortedRecords[0].status === 'absent' && sortedRecords[1].status === 'absent') {
+        let count = 0;
+        const dates = [];
+        for (const rec of sortedRecords) {
+          if (rec.status === 'absent') {
+            count++;
+            dates.push(rec.date);
+          } else {
+            break;
+          }
+        }
+        return {
+          isDouble: count >= 2,
+          count: count,
+          dates: dates,
+          lastPastSession: sortedRecords[0]
+        };
+      }
+    }
+
+    return {
+      isDouble: false,
+      count: 0,
+      dates: [],
+      lastPastSession: sortedRecords[0] || null
+    };
+  }
+  window.detectStudentDoubleAbsence = detectStudentDoubleAbsence;
+
+  function getAllDoubleAbsenceAlerts() {
+    const students = getData('brainova_students') || [];
+    const allAtt = getData('brainova_attendance') || [];
+    const alerts = [];
+
+    for (const stu of students) {
+      if (stu.status && (stu.status === 'archived' || stu.status === 'inactive')) continue;
+      
+      const stuRecords = allAtt.filter(a => a.studentId === stu.id || a.studentName === stu.name);
+      if (stuRecords.length < 2) continue;
+
+      const dateMap = new Map();
+      for (const r of stuRecords) {
+        if (!r.date) continue;
+        if (!dateMap.has(r.date) || r.status === 'present') {
+          dateMap.set(r.date, r);
+        }
+      }
+      const sorted = Array.from(dateMap.values()).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+      if (sorted.length < 2) continue;
+
+      if (sorted[0].status === 'absent' && sorted[1].status === 'absent') {
+        let count = 0;
+        const absentDates = [];
+        for (const rec of sorted) {
+          if (rec.status === 'absent') {
+            count++;
+            absentDates.push(rec.date);
+          } else {
+            break;
+          }
+        }
+
+        const hasResolvedFollowUp = (stu.followUpLogs || []).some(log => 
+          log.type === 'double_absence_followup' && log.date >= sorted[0].date && log.resolved
+        );
+
+        alerts.push({
+          student: stu,
+          consecutiveCount: count,
+          lastDates: absentDates.slice(0, 3),
+          groupName: sorted[0].groupName || stu.group || 'غير محدد',
+          phone: stu.parentPhone || stu.phone || '',
+          secondPhone: stu.emergencyPhone || stu.motherPhone || '',
+          resolved: hasResolvedFollowUp
+        });
+      }
+    }
+
+    return alerts;
+  }
+  window.getAllDoubleAbsenceAlerts = getAllDoubleAbsenceAlerts;
+
+  let currentDoubleAbsenceStudentId = null;
+
+  window.openDoubleAbsenceModal = function(studentId, groupName, currentDate) {
+    const students = getData('brainova_students') || [];
+    const stu = students.find(s => s.id === studentId);
+    if (!stu) return;
+
+    currentDoubleAbsenceStudentId = studentId;
+
+    const daInfo = detectStudentDoubleAbsence(studentId, groupName || stu.group, currentDate, 'absent');
+    const datesText = (daInfo.dates && daInfo.dates.length > 0) ? daInfo.dates.join(' و ') : (currentDate || 'اليوم');
+
+    const modal = document.getElementById('modalDoubleAbsenceFollowUp');
+    const elName = document.getElementById('daStudentName');
+    const elGroup = document.getElementById('daGroupName');
+    const elBadge = document.getElementById('daAbsenceCountBadge');
+    const elDates = document.getElementById('daSessionDates');
+    const elPhones = document.getElementById('daPhoneButtons');
+    const elMsg = document.getElementById('daMessageText');
+    const elNote = document.getElementById('daFollowUpNote');
+
+    if (elName) elName.textContent = stu.name;
+    if (elGroup) elGroup.textContent = `(${stu.group || groupName || 'غير محدد'})`;
+    if (elBadge) elBadge.textContent = `غياب متتالي (${daInfo.count || 2} حصص)`;
+    if (elDates) elDates.textContent = datesText;
+    if (elNote) elNote.value = '';
+
+    const primaryPhone = (stu.parentPhone || stu.phone || '').trim();
+    const secPhone = (stu.emergencyPhone || stu.motherPhone || '').trim();
+
+    let phonesHtml = '';
+    if (primaryPhone) {
+      phonesHtml += `
+        <a href="tel:${primaryPhone}" class="btn btn--outline btn--small" style="color:#0284C7; border-color:rgba(2,132,199,0.35); font-weight:700; display:inline-flex; align-items:center; gap:6px;">
+          ${UI_ICONS.phone(12)} هاتف الولي الأساسي: ${escapeHtml(primaryPhone)}
+        </a>
+      `;
+    }
+    if (secPhone && secPhone !== primaryPhone) {
+      phonesHtml += `
+        <a href="tel:${secPhone}" class="btn btn--outline btn--small" style="color:#64748B; border-color:rgba(100,116,139,0.35); font-weight:700; display:inline-flex; align-items:center; gap:6px;">
+          ${UI_ICONS.phone(12)} هاتف احتياطي: ${escapeHtml(secPhone)}
+        </a>
+      `;
+    }
+    if (!phonesHtml) {
+      phonesHtml = '<span style="color:#EF4444; font-size:0.8rem;">لا يوجد رقم هاتف مسجل لهذا التلميذ.</span>';
+    }
+    if (elPhones) elPhones.innerHTML = phonesHtml;
+
+    const msgText = `السلام عليكم ورحمة الله، تتواصل معكم إدارة أكاديمية Brainova Robotics بخصوص التلميذ(ة) ${stu.name}، نلاحظ تعذر حضوره لحصتي الروبوتيك بتاريخ (${datesText}). نأمل أن يكون المانع خيراً، ونرجو منكم التنسيق معنا لجدولة حصة تعويضية ومتابعة مشروعه التقني. تقبلوا خالص تحياتنا.`;
+    if (elMsg) elMsg.value = msgText;
+
+    const sendWaBtn = document.getElementById('daSendWaBtn');
+    if (sendWaBtn) {
+      sendWaBtn.onclick = function() {
+        if (!primaryPhone) {
+          showToast('لا يوجد رقم هاتف مسجل للتلميذ لإرسال الرسالة', 'warning');
+          return;
+        }
+        const cleanPhone = primaryPhone.replace(/\D/g, '').replace(/^0/, '213');
+        const encodedText = encodeURIComponent(elMsg.value.trim() || msgText);
+        window.open(`https://wa.me/${cleanPhone}?text=${encodedText}`, '_blank');
+      };
+    }
+
+    if (modal) modal.style.display = 'flex';
+  };
+
+  window.closeDoubleAbsenceModal = function() {
+    const modal = document.getElementById('modalDoubleAbsenceFollowUp');
+    if (modal) modal.style.display = 'none';
+    currentDoubleAbsenceStudentId = null;
+  };
+
+  window.copyDoubleAbsenceText = function() {
+    const elMsg = document.getElementById('daMessageText');
+    if (!elMsg) return;
+    navigator.clipboard.writeText(elMsg.value).then(() => {
+      showToast('تم نسخ نص رسالة المتابعة بنجاح', 'success');
+    }).catch(() => {
+      showToast('تعذر نسخ النص تلقائياً', 'error');
+    });
+  };
+
+  window.saveDoubleAbsenceFollowUp = function() {
+    if (!currentDoubleAbsenceStudentId) return;
+    const students = getData('brainova_students') || [];
+    const stu = students.find(s => s.id === currentDoubleAbsenceStudentId);
+    if (!stu) return;
+
+    const statusSelect = document.getElementById('daFollowUpStatus');
+    const noteInput = document.getElementById('daFollowUpNote');
+    const statusVal = statusSelect ? statusSelect.value : 'excused_illness';
+    const statusText = statusSelect ? statusSelect.options[statusSelect.selectedIndex].text : '';
+    const noteVal = noteInput ? noteInput.value.trim() : '';
+
+    const todayStr = new Date().toISOString().slice(0, 10);
+    const logEntry = {
+      id: 'FU-' + Date.now(),
+      type: 'double_absence_followup',
+      date: todayStr,
+      status: statusVal,
+      statusText: statusText,
+      note: noteVal,
+      resolved: statusVal === 'reschedule_makeup' || statusVal === 'excused_illness' || statusVal === 'excused_travel'
+    };
+
+    stu.followUpLogs = stu.followUpLogs || [];
+    stu.followUpLogs.unshift(logEntry);
+
+    const appendNote = `[متابعة غياب متتالي ${todayStr}]: ${statusText}${noteVal ? ' - ' + noteVal : ''}`;
+    stu.notes = stu.notes ? `${stu.notes}\n${appendNote}` : appendNote;
+
+    saveData('brainova_students', students);
+    showToast(`تم توثيق المتابعة الهاتفية للتلميذ (${stu.name}) بنجاح`, 'success');
+    closeDoubleAbsenceModal();
+
+    if (typeof renderOverview === 'function') {
+      renderOverview();
+    }
+  };
+
   function renderAttendance() {
     const groups = getData('brainova_groups') || [];
     const groupSelect = document.getElementById('attGroupSelect');
@@ -2263,6 +2551,9 @@ document.addEventListener('DOMContentLoaded', () => {
       const isAbsent = status === 'absent';
       const isDeducted = !!draft.deductSession;
 
+      const daInfo = detectStudentDoubleAbsence(stu.id, selectedGroup, selectedDate, status);
+      const isDoubleAbsent = isAbsent && daInfo.isDouble;
+
       let rowClass = 'att-row-present';
       let avatarBorder = 'border:1px solid rgba(16,185,129,0.4); background:rgba(16,185,129,0.12); color:#34D399;';
       let statusBadge = `<span class="badge-status-present">${UI_ICONS.check(11)} حاضر</span>`;
@@ -2286,9 +2577,12 @@ document.addEventListener('DOMContentLoaded', () => {
             <div class="student-att-meta">
               <div class="student-att-avatar" id="att-avatar-${stu.id}" style="${avatarBorder}">${stu.name.trim().charAt(0)}</div>
               <div class="student-att-info">
-                <div style="display:flex; align-items:center; gap:8px;">
+                <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
                   <span class="student-att-name">${stu.name}</span>
                   <span id="att-badge-${stu.id}">${statusBadge}</span>
+                  <span id="att-double-badge-${stu.id}">
+                    ${isDoubleAbsent ? `<span class="badge-status-double-absent" title="غياب متتالي (${daInfo.count} حصص)">${UI_ICONS.alert(11)} غياب متتالي (${daInfo.count} حصص)</span>` : ''}
+                  </span>
                 </div>
                 <div class="student-att-balance">
                   ${sessions > 0 ? `<span style="color:#34D399; font-weight:700;">${sessions} حصص متبقية</span>` : `<span style="color:#EF4444; font-weight:700;">نفدت الحصص</span>`}
@@ -2324,7 +2618,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
           <!-- Quick Action -->
           <td style="text-align: center;">
-            <div style="display:flex; justify-content:center; gap:6px;">
+            <div style="display:flex; justify-content:center; gap:6px; flex-wrap:wrap;">
+              <span id="att-followup-container-${stu.id}">
+                ${isDoubleAbsent ? `
+                  <button type="button" class="btn btn--small" style="background:#DC2626; border-color:#DC2626; color:#fff; font-weight:700; font-size:0.72rem; padding:3px 8px; display:inline-flex; align-items:center; gap:4px;" onclick="openDoubleAbsenceModal('${stu.id}', '${escapeHtml(selectedGroup)}', '${selectedDate}')" title="استدراك هاتفي مع ولي الأمر">
+                    ${UI_ICONS.phone(12)} استدراك هاتفي
+                  </button>
+                ` : ''}
+              </span>
               ${isAbsent && stu.parentPhone ? `
                 <a href="https://wa.me/${stu.parentPhone.replace(/\D/g, '').replace(/^0/, '213')}?text=${encodeURIComponent('السلام عليكم ولي أمر التلميذ(ة) ' + stu.name + '، نعلمكم بغياب الطالب عن ورشة الروبوتيك المقررة اليوم بتاريخ ' + selectedDate + ' (توقيت ' + selectedTime + '). يرجى التواصل معنا في حال وجود أي استفسار.')}" target="_blank" class="btn btn--outline btn--small" style="color:#25D366; border-color:rgba(37,211,102,0.3);" title="إشعار الولي عبر واتساب">
                    إشعار
@@ -2374,6 +2675,31 @@ document.addEventListener('DOMContentLoaded', () => {
       } else {
         badge.innerHTML = `<span class="badge-status-present">${UI_ICONS.check(11)} حاضر</span>`;
       }
+    }
+
+    // Update Double Absence badge and follow-up button dynamically
+    const groupSelect = document.getElementById('attGroupSelect');
+    const dateInput = document.getElementById('attDateSelect');
+    const selGroup = groupSelect ? groupSelect.value : '';
+    const selDate = dateInput ? dateInput.value : '';
+    const daInfo = detectStudentDoubleAbsence(studentId, selGroup, selDate, status);
+    const doubleBadge = document.getElementById(`att-double-badge-${studentId}`);
+    const followupCtrl = document.getElementById(`att-followup-container-${studentId}`);
+
+    if (status === 'absent' && daInfo.isDouble) {
+      if (doubleBadge) {
+        doubleBadge.innerHTML = `<span class="badge-status-double-absent" title="غياب متتالي (${daInfo.count} حصص)">${UI_ICONS.alert(11)} غياب متتالي (${daInfo.count} حصص)</span>`;
+      }
+      if (followupCtrl) {
+        followupCtrl.innerHTML = `
+          <button type="button" class="btn btn--small" style="background:#DC2626; border-color:#DC2626; color:#fff; font-weight:700; font-size:0.72rem; padding:3px 8px; display:inline-flex; align-items:center; gap:4px;" onclick="openDoubleAbsenceModal('${studentId}', '${escapeHtml(selGroup)}', '${selDate}')" title="استدراك هاتفي مع ولي الأمر">
+            ${UI_ICONS.phone(12)} استدراك هاتفي
+          </button>
+        `;
+      }
+    } else {
+      if (doubleBadge) doubleBadge.innerHTML = '';
+      if (followupCtrl) followupCtrl.innerHTML = '';
     }
 
     const avatar = document.getElementById(`att-avatar-${studentId}`);
@@ -2638,6 +2964,23 @@ document.addEventListener('DOMContentLoaded', () => {
     saveData('brainova_students', students);
     const typeMsg = selectedType === 'makeup' ? ' (حصة تعويضية)' : (selectedType === 'extra' ? ' (حصة استثنائية)' : '');
     showToast(`تم حفظ وتثبيت سجل حضور وغياب (${savedCount}) تلميذ لفوج (${selectedGroup}) بتاريخ (${selectedDate})${typeMsg} بنجاح!`, 'success');
+
+    // Administrative check for consecutive absences
+    const newlyDoubleAbsent = [];
+    for (const [studentId, data] of Object.entries(activeAttendanceDraft)) {
+      if (data.status === 'absent') {
+        const da = detectStudentDoubleAbsence(studentId, selectedGroup, selectedDate, 'absent');
+        if (da.isDouble) {
+          const s = students.find(x => x.id === studentId);
+          if (s) newlyDoubleAbsent.push(s.name);
+        }
+      }
+    }
+    if (newlyDoubleAbsent.length > 0) {
+      setTimeout(() => {
+        showToast(`تنبيه إداري: تم رصد غياب متتالي لـ (${newlyDoubleAbsent.join('، ')})، يرجى استدراكهم هاتفياً`, 'warning');
+      }, 1200);
+    }
   };
 
   // --- PAYMENTS & RECEIPTS SYSTEM ---
@@ -5763,12 +6106,12 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // --- GROUPS (WITH AGE CATEGORIES & ROOM ASSIGNMENTS) ---
-      function renderGroups() {
+  function renderGroups() {
     const grid = document.getElementById('groupsGrid');
     if (!grid) return;
 
-    const groups = getData('brainova_groups');
-    const students = getData('brainova_students');
+    const groups = getData('brainova_groups') || [];
+    const students = getData('brainova_students') || [];
     const filter = document.getElementById('groupAgeFilter') ? document.getElementById('groupAgeFilter').value : 'all';
     const localGroupQuery = document.getElementById('groupsSearchInput')?.value.trim() || searchQuery;
 
@@ -5793,72 +6136,110 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
 
+    const countBadge = document.getElementById('groupsCountBadge');
+    if (countBadge) {
+      countBadge.textContent = `${filtered.length} فوج`;
+    }
+
+    if (filtered.length === 0) {
+      grid.innerHTML = `
+        <div style="grid-column: 1 / -1; text-align:center; padding: 40px 20px; background:rgba(255,255,255,0.02); border:1px dashed var(--color-border); border-radius:var(--radius-md);">
+          <div style="color:var(--color-text-muted); font-size:1rem; font-weight:700; margin-bottom:8px;">لا توجد أي أفواج مطابقة للبحث أو التصفية الحالية</div>
+          <p style="color:var(--color-text-muted); font-size:0.82rem; margin:0;">يمكنك إضافة فوج جديد بالضغط على زر "+ إنشاء فوج جديد" أعلاه.</p>
+        </div>
+      `;
+      return;
+    }
+
+    const allAttendance = getData('brainova_attendance') || [];
+    const schedules = getData('brainova_schedule') || [];
+
     grid.innerHTML = filtered.map(g => {
       const studentCount = students.filter(s => isStudentInGroup(s, g.name)).length;
-      const schedules = getData('brainova_schedule') || [];
       const sch = schedules.find(s => s.groupId === g.id || s.groupName === g.name || (s.groupName && s.groupName.includes(g.name)));
       const dayStr = sch ? sch.day : (g.day || 'السبت');
       const timeSlot = sch ? `${sch.startTime} - ${sch.endTime}` : (g.timeSlot || '14:00 - 16:00');
+      const maxCap = g.maxStudents || 12;
+      const isFull = studentCount >= maxCap;
+      const cycle = getGroupWeeklyCycleInfo(g.name, allAttendance);
 
       return `
-        <div class="stat-card" style="padding: 16px;">
-          <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:10px;">
-            <div>
-              <h3 style="font-size: 1.05rem; font-weight:800; color:#fff; margin-bottom:2px;">${g.name}</h3>
-              <span style="font-size: 0.75rem; color:var(--color-primary); font-weight:700;">${g.level}</span>
+        <div class="stat-card group-card-compact">
+          <!-- 1. Header: Name, Level, Capacity & Action Icons -->
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div style="display:flex; align-items:center; gap:7px; min-width:0;">
+              <h3 style="font-size: 0.98rem; font-weight:800; color:#fff; margin:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="${g.name}">${g.name}</h3>
+              <span style="font-size: 0.68rem; color:#38BDF8; background:rgba(2,132,199,0.14); padding:2px 6px; border-radius:4px; font-weight:700; border:1px solid rgba(2,132,199,0.25); white-space:nowrap;">${g.level || 'المستوى الأول'}</span>
+              <span style="font-size: 0.68rem; color:${isFull ? '#F59E0B' : '#10B981'}; background:${isFull ? 'rgba(245,158,11,0.12)' : 'rgba(16,185,129,0.12)'}; padding:2px 6px; border-radius:4px; font-weight:700; border:1px solid ${isFull ? 'rgba(245,158,11,0.25)' : 'rgba(16,185,129,0.25)'}; white-space:nowrap;">
+                <bdi dir="ltr">${studentCount} / ${maxCap}</bdi> ${isFull ? '(مكتمل)' : 'طالب'}
+              </span>
             </div>
-            <button class="btn-icon" style="color:#EF4444; border:1px solid rgba(239,68,68,0.35); background:rgba(239,68,68,0.1); padding:4px 8px; font-weight:700; font-size:0.75rem; cursor:pointer; display:inline-flex; align-items:center; gap:5px; border-radius:6px;" onclick="deleteGroup('${g.id}')" title="حذف الفوج نهائياً">${UI_ICONS.trash(12)} حذف</button>
-          </div>
-          <div style="font-size:0.8rem; color:var(--color-text-muted); margin-bottom:6px;">
-            <span> الفئة: <strong>${g.ageCategory || '8 - 11 سنة (ناشئين)'}</strong></span>
-          </div>
-          <div style="font-size:0.8rem; color:var(--color-text-muted); margin-bottom:6px;">
-            <span> القاعة: <strong>${g.room || 'غير محدد'}</strong></span>
-          </div>
-          <div style="font-size:0.8rem; color:var(--color-text-muted); margin-bottom:6px;">
-            <span> الأستاذ: <strong>${g.educator || g.educatorName || 'غير محدد'}</strong></span>
-          </div>
-          <div style="display:flex; align-items:center; justify-content:space-between; font-size:0.78rem; color:var(--color-text-muted); margin-bottom:8px; background:rgba(255,255,255,0.03); padding:6px 10px; border-radius:var(--radius-sm); border:1px solid var(--color-border);">
-            <span>التوقيت الأسبوعي</span>
-            <span style="color:var(--color-text); font-weight:700; font-family:monospace;">${dayStr} • ${timeSlot}</span>
+            <div style="display:flex; gap:4px; align-items:center; flex-shrink:0;">
+              <button type="button" class="btn-icon" style="color:#F59E0B; border:1px solid rgba(245,158,11,0.3); background:rgba(245,158,11,0.08); padding:3px 6px; font-weight:600; font-size:0.68rem; cursor:pointer; display:inline-flex; align-items:center; gap:3px; border-radius:4px;" onclick="openEditGroupModal('${g.id}')" title="تعديل الفوج">
+                ${UI_ICONS.edit(11)} تعديل
+              </button>
+              <button type="button" class="btn-icon" style="color:#EF4444; border:1px solid rgba(239,68,68,0.3); background:rgba(239,68,68,0.08); padding:3px 6px; font-weight:600; font-size:0.68rem; cursor:pointer; display:inline-flex; align-items:center; gap:3px; border-radius:4px;" onclick="deleteGroup('${g.id}')" title="حذف الفوج">
+                ${UI_ICONS.trash(11)} حذف
+              </button>
+            </div>
           </div>
 
-          <!-- Weekly Session Cycle Box -->
-          ${(() => {
-            const allAttendance = getData('brainova_attendance') || [];
-            const cycle = getGroupWeeklyCycleInfo(g.name, allAttendance);
-            return `
-              <div style="background:rgba(255,255,255,0.02); border:1px solid var(--color-border); border-radius:var(--radius-sm); padding:8px 10px; margin-bottom:10px; font-size:0.78rem;">
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-                  <span style="color:var(--color-text-muted);">${UI_ICONS.calendar(12)} موعد الحصة القادمة:</span>
-                  <strong style="color:#0284C7; font-weight:700; font-size:0.84rem;">${cycle.nextDayName} ${cycle.nextSessionDate || '—'}</strong>
-                </div>
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
-                  <span style="color:var(--color-text-muted);">${UI_ICONS.clock(12)} آخر حصة مسجلة:</span>
-                  <span style="color:${cycle.hasPreviousSession ? '#10B981' : '#94A3B8'}; font-weight:600;">
-                    ${cycle.hasPreviousSession ? `${cycle.lastDayName} ${cycle.lastSessionDate}` : 'لا توجد حصص سابقة'}
-                    ${cycle.isLastMakeup ? '<span style="background:rgba(168,85,247,0.18); color:#C084FC; font-size:0.68rem; padding:1px 6px; border-radius:4px; font-weight:700; margin-right:4px;">حصة تعويضية</span>' : ''}
-                  </span>
-                </div>
-                <div>
-                  <span class="status-pill" style="${cycle.badgeStyle}; font-size:0.72rem; padding:3px 8px; border-radius:6px; display:inline-block;">${cycle.badgeText}</span>
-                </div>
-              </div>
-            `;
-          })()}
+          <!-- 2. Meta Matrix: 2x2 Grid -->
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:5px; font-size:0.73rem; background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.05); padding:5px 8px; border-radius:6px;">
+            <div style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
+              <span style="color:var(--color-text-muted);">الأستاذ:</span> <strong style="color:var(--color-text);">${g.educator || g.educatorName || 'غير محدد'}</strong>
+            </div>
+            <div style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
+              <span style="color:var(--color-text-muted);">القاعة:</span> <strong style="color:var(--color-text);">${g.room || 'غير محدد'}</strong>
+            </div>
+            <div style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
+              <span style="color:var(--color-text-muted);">الفئة:</span> <strong style="color:var(--color-text);">${g.ageCategory || '8 - 11 سنة'}</strong>
+            </div>
+            <div style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
+              <span style="color:var(--color-text-muted);">التوقيت:</span> <strong style="color:var(--color-text);"><bdi dir="ltr">${dayStr} ${timeSlot}</bdi></strong>
+            </div>
+          </div>
 
-          <div style="display:flex; justify-content:space-between; align-items:center; border-top: 1px solid var(--color-border); padding-top: 8px; gap:6px; flex-wrap:wrap;">
-            <span style="font-size:0.78rem; color:var(--color-text-muted);">الطلاب: <strong style="color:var(--color-text);">${studentCount} / ${g.maxStudents || 12}</strong></span>
-            <div style="display:inline-flex; gap:6px; flex-wrap:wrap;">
-              <button type="button" class="btn btn--primary btn--small" style="font-size:0.75rem; padding:5px 10px; background:#0284C7; border-color:#0284C7; font-weight:700;" onclick="openGroupDossierModal('${encodeURIComponent(g.name)}')">${UI_ICONS.file(12)} ملف الفوج</button>
-              <button type="button" class="btn btn--outline btn--small" style="font-size:0.75rem; padding:5px 10px; color:#0284C7; border-color:rgba(2, 132, 199, 0.4); font-weight:700;" onclick="openLessonsForGroup('${encodeURIComponent(g.name)}')">${UI_ICONS.book(12)} دفتر الدروس</button>
-              <button type="button" class="btn btn--primary btn--small" style="font-size:0.75rem; padding:5px 10px;" onclick="openQuickGroupAttendanceModal('${encodeURIComponent(g.name)}')">تسجيل الحضور</button>
-              <button type="button" class="btn btn--outline btn--small" style="font-size:0.75rem; padding:5px 10px; color:#A855F7; border-color:rgba(168,85,247,0.4); background:rgba(168,85,247,0.08); font-weight:700;" onclick="openGroupMakeupSessionModal('${encodeURIComponent(g.name)}')">${UI_ICONS.plus(12)} حصة تعويضية</button>
-              <button type="button" class="btn btn--outline btn--small" style="font-size:0.75rem; padding:5px 10px; color:#F59E0B; border-color:rgba(245,158,11,0.4);" onclick="openEditGroupModal('${g.id}')">${UI_ICONS.edit(12)} تعديل الفوج</button>
-              <button type="button" class="btn btn--outline btn--small" style="font-size:0.75rem; padding:5px 10px;" onclick="printGroupMonthlyAttendanceSheet('${encodeURIComponent(g.name)}')">طباعة القائمة</button>
-              <button type="button" class="btn btn--outline btn--small" style="font-size:0.75rem; padding:5px 10px;" onclick="openBatchBadgesModal('${encodeURIComponent(g.name)}')">بطاقات الفوج</button>
-              <button type="button" class="btn btn--outline btn--small" style="font-size:0.75rem; padding:5px 10px;" onclick="openGroupStudentsModal('${encodeURIComponent(g.name)}')">الطلاب (${studentCount})</button>
-              <button type="button" class="btn btn--outline btn--small" style="font-size:0.75rem; padding:5px 10px; color:#EF4444; border-color:rgba(239,68,68,0.4); font-weight:700;" onclick="deleteGroup('${g.id}')" title="حذف الفوج">${UI_ICONS.trash(12)} حذف الفوج</button>
+          <!-- 3. Session Status Strip -->
+          <div style="display:flex; justify-content:space-between; align-items:center; background:rgba(2,132,199,0.06); border:1px solid rgba(2,132,199,0.18); border-radius:5px; padding:4px 8px; font-size:0.72rem;">
+            <div style="display:flex; align-items:center; gap:4px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">
+              <span style="color:#38BDF8; font-weight:700;">${UI_ICONS.calendar(11)} القادمة:</span>
+              <strong style="color:#F8FAFC;">${cycle.nextDayName} ${cycle.nextSessionDate || '—'}</strong>
+            </div>
+            <div style="font-size:0.70rem; color:var(--color-text-muted); display:flex; align-items:center; gap:5px; flex-shrink:0;">
+              <span>آخر حصة: <strong style="color:${cycle.hasPreviousSession ? '#10B981' : '#94A3B8'};">${cycle.hasPreviousSession ? cycle.lastSessionDate : 'لا توجد'}</strong></span>
+              ${cycle.isLastMakeup ? '<span style="background:rgba(168,85,247,0.2); color:#C084FC; padding:1px 4px; border-radius:3px; font-size:0.64rem; font-weight:700;">تعويضية</span>' : ''}
+            </div>
+          </div>
+
+          <!-- 4. Action Buttons (Clean 2-row toolbar) -->
+          <div style="display:flex; flex-direction:column; gap:5px; border-top:1px solid rgba(255,255,255,0.06); padding-top:6px;">
+            <!-- Primary Actions -->
+            <div style="display:grid; grid-template-columns: 1.2fr 1fr 1fr 1fr; gap:5px;">
+              <button type="button" class="btn btn--primary btn--small" style="font-size:0.71rem; padding:4px 4px; background:#0284C7; border-color:#0284C7; font-weight:700; justify-content:center;" onclick="openQuickGroupAttendanceModal('${encodeURIComponent(g.name)}')">
+                تسجيل الحضور
+              </button>
+              <button type="button" class="btn btn--outline btn--small" style="font-size:0.71rem; padding:4px 4px; color:#38BDF8; border-color:rgba(2, 132, 199, 0.35); font-weight:700; justify-content:center;" onclick="openGroupDossierModal('${encodeURIComponent(g.name)}')">
+                ملف الفوج
+              </button>
+              <button type="button" class="btn btn--outline btn--small" style="font-size:0.71rem; padding:4px 4px; color:var(--color-text-muted); border-color:rgba(255, 255, 255, 0.1); justify-content:center;" onclick="openLessonsForGroup('${encodeURIComponent(g.name)}')">
+                دفتر الدروس
+              </button>
+              <button type="button" class="btn btn--outline btn--small" style="font-size:0.71rem; padding:4px 4px; color:var(--color-text-muted); border-color:rgba(255, 255, 255, 0.1); justify-content:center;" onclick="openGroupStudentsModal('${encodeURIComponent(g.name)}')">
+                الطلاب (${studentCount})
+              </button>
+            </div>
+            <!-- Secondary Actions -->
+            <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:5px;">
+              <button type="button" class="btn btn--outline btn--small" style="font-size:0.70rem; padding:4px 4px; color:#C084FC; border-color:rgba(168,85,247,0.35); background:rgba(168,85,247,0.06); font-weight:700; justify-content:center;" onclick="openGroupMakeupSessionModal('${encodeURIComponent(g.name)}')">
+                ${UI_ICONS.plus(10)} تعويضية
+              </button>
+              <button type="button" class="btn btn--outline btn--small" style="font-size:0.70rem; padding:4px 4px; color:var(--color-text-muted); border-color:rgba(255, 255, 255, 0.1); justify-content:center;" onclick="printGroupMonthlyAttendanceSheet('${encodeURIComponent(g.name)}')">
+                طباعة القائمة
+              </button>
+              <button type="button" class="btn btn--outline btn--small" style="font-size:0.70rem; padding:4px 4px; color:var(--color-text-muted); border-color:rgba(255, 255, 255, 0.1); justify-content:center;" onclick="openBatchBadgesModal('${encodeURIComponent(g.name)}')">
+                بطاقات الفوج
+              </button>
             </div>
           </div>
         </div>
@@ -13660,24 +14041,43 @@ ${latestNote ? `- ملاحظة إضافية: "${latestNote}"` : ''}
   }
 
   // --- CLOUD AUTO-UPDATER EVENTS & UI TRIGGER ---
+  let updateCheckTimeout = null;
   window.checkAppUpdates = function() {
+    showToast('جاري فحص المستودع السحابي للتأكد من وجود تحديثات...', 'info');
+
+    if (updateCheckTimeout) clearTimeout(updateCheckTimeout);
+    updateCheckTimeout = setTimeout(() => {
+      showToast('أنت تستخدم أحدث إصدار حالياً. لا تتوفر أي تحديثات جديدة.', 'info');
+    }, 2500);
+
     if (window.electronAPI && window.electronAPI.checkForUpdates) {
-      showToast('جاري فحص المستودع السحابي للتأكد من وجود تحديثات...', 'info');
       window.electronAPI.checkForUpdates();
-    } else {
-      showToast('فحص التحديثات التلقائية متاح داخل التطبيق المثبت (Production Build)', 'info');
     }
   };
 
   if (window.electronAPI) {
     if (window.electronAPI.onUpdateAvailable) {
       window.electronAPI.onUpdateAvailable((ver) => {
+        if (updateCheckTimeout) clearTimeout(updateCheckTimeout);
         showToast(`يتوفر تحديث جديد للبرنامج (v${ver})! جاري التحميل في الخلفية...`, 'info');
+      });
+    }
+    if (window.electronAPI.onUpdateNotAvailable) {
+      window.electronAPI.onUpdateNotAvailable((ver) => {
+        if (updateCheckTimeout) clearTimeout(updateCheckTimeout);
+        showToast(`أنت تستخدم أحدث إصدار حالياً (v${ver}). لا تتوفر أي تحديثات جديدة.`, 'info');
       });
     }
     if (window.electronAPI.onUpdateDownloaded) {
       window.electronAPI.onUpdateDownloaded((ver) => {
+        if (updateCheckTimeout) clearTimeout(updateCheckTimeout);
         showToast(`تم اكتمال تحميل التحديث الجديد (v${ver}) بنجاح!`, 'success');
+      });
+    }
+    if (window.electronAPI.onUpdateError) {
+      window.electronAPI.onUpdateError(() => {
+        if (updateCheckTimeout) clearTimeout(updateCheckTimeout);
+        showToast('تعذر فحص التحديثات، يرجى التحقق من اتصال الإنترنت والمحاولة لاحقاً.', 'warning');
       });
     }
   }

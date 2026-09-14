@@ -417,6 +417,7 @@
                 <option value="11-15">المبتكر الصغير (11 - 15 سنة)</option>
                 <option value="15-18">مهندسو المستقبل (15 - 18 سنة)</option>
               </select>
+              <span id="groupsCountBadge" style="background:rgba(2,132,199,0.15); color:#38BDF8; font-size:0.75rem; padding:3px 10px; border-radius:12px; font-weight:700; border:1px solid rgba(2,132,199,0.3);"></span>
             </div>
 
             <div style="flex:1; max-width:320px; min-width:200px; position:relative; display:flex; align-items:center;">
@@ -425,7 +426,7 @@
             </div>
           </div>
 
-          <div class="stats-grid" id="groupsGrid">
+          <div class="groups-cards-grid" id="groupsGrid">
             <!-- Filled by JS -->
           </div>
         </section>
@@ -2407,6 +2408,94 @@
         </div>
 
       </form>
+    </div>
+  </div>
+
+  <!-- ===== DOUBLE ABSENCE FOLLOW-UP MODAL (استدراك الغياب المتتالي) ===== -->
+  <div class="modal-overlay" id="modalDoubleAbsenceFollowUp" style="display:none;">
+    <div class="modal" style="max-width: 580px; width: 95%; max-height: 90vh; display: flex; flex-direction: column;">
+      <div class="modal__header" style="padding-bottom: 12px; border-bottom: 1px solid var(--color-border);">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <div style="width: 38px; height: 38px; border-radius: 8px; background: rgba(239,68,68,0.15); border: 1px solid rgba(239,68,68,0.35); display: flex; align-items: center; justify-content: center; color: #EF4444;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <div>
+            <h2 class="modal__title" style="margin:0; font-size: 1.12rem; font-weight: 800; color: #fff;">استدراك غياب متتالي — متابعة ولي الأمر</h2>
+            <p style="font-size: 0.76rem; color: var(--color-text-muted); margin: 2px 0 0 0;">تنبيه إداري لمتابعة التلميذ هاتفياً بعد تسجيل غيابين متتاليين.</p>
+          </div>
+        </div>
+        <button class="modal__close" onclick="closeDoubleAbsenceModal()">×</button>
+      </div>
+
+      <div style="margin-top: 14px; overflow-y: auto; flex: 1; padding-right: 2px; display: flex; flex-direction: column; gap: 14px;">
+        <!-- Student & Group Summary Card -->
+        <div style="background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 10px; padding: 12px 16px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+            <div>
+              <span id="daStudentName" style="font-size: 1.05rem; font-weight: 800; color: #fff;">اسم التلميذ</span>
+              <span id="daGroupName" style="font-size: 0.8rem; color: #94A3B8; margin-right: 8px;">(الفوج)</span>
+            </div>
+            <span id="daAbsenceCountBadge" class="badge-status-double-absent">غياب متتالي (حصتان)</span>
+          </div>
+          <div style="font-size: 0.8rem; color: #CBD5E1; display: flex; align-items: center; gap: 6px;">
+            <span style="color: #94A3B8;">تواريخ الحصص المتغيب عنها:</span>
+            <strong id="daSessionDates" style="color: #FBBF24; font-family: monospace;">—</strong>
+          </div>
+        </div>
+
+        <!-- Phone Contact Card -->
+        <div style="background: rgba(2, 132, 199, 0.06); border: 1px solid rgba(2, 132, 199, 0.25); border-radius: 10px; padding: 12px 16px;">
+          <div style="font-size: 0.78rem; font-weight: 700; color: #38BDF8; margin-bottom: 8px;">أرقام هواتف ولي الأمر:</div>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;" id="daPhoneButtons">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Prepared WhatsApp Message -->
+        <div class="form-group" style="margin-bottom: 0;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+            <label style="font-size: 0.8rem; font-weight: 700; color: #94A3B8;">نص رسالة المتابعة والاستدراك:</label>
+            <button type="button" class="btn btn--outline btn--small" style="font-size: 0.72rem; padding: 2px 8px;" onclick="copyDoubleAbsenceText()">
+              نسخ النص
+            </button>
+          </div>
+          <textarea id="daMessageText" class="form-input" rows="4" style="font-size: 0.82rem; line-height: 1.6; resize: vertical;"></textarea>
+          <div style="display: flex; justify-content: flex-end; margin-top: 6px;">
+            <button type="button" id="daSendWaBtn" class="btn btn--small" style="background: #25D366; color: #fff; font-weight: 700; font-size: 0.8rem; padding: 6px 14px; display: inline-flex; align-items: center; gap: 6px;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:middle;"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              مراسلة عبر واتساب
+            </button>
+          </div>
+        </div>
+
+        <!-- Follow-up Result Note -->
+        <div style="border-top: 1px solid var(--color-border); padding-top: 12px;">
+          <div style="font-size: 0.8rem; font-weight: 700; color: #94A3B8; margin-bottom: 8px;">تدوين نتيجة التواصل مع الولي:</div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 8px;">
+            <div>
+              <label style="font-size: 0.74rem; color: #64748B;">حالة التواصل:</label>
+              <select id="daFollowUpStatus" class="form-input" style="height: 34px; font-size: 0.82rem;">
+                <option value="excused_illness">تم التواصل — عذر مرضي</option>
+                <option value="excused_travel">تم التواصل — ظرف عائلي أو سفر</option>
+                <option value="reschedule_makeup">تم التواصل — التنسيق لبرمجة تعويض</option>
+                <option value="no_answer">تعذر الاتصال — لا يوجد رد</option>
+                <option value="other">أخرى</option>
+              </select>
+            </div>
+            <div>
+              <label style="font-size: 0.74rem; color: #64748B;">ملاحظة إضافية:</label>
+              <input type="text" id="daFollowUpNote" class="form-input" placeholder="ملاحظة مختصرة..." style="height: 34px; font-size: 0.82rem;">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal__footer" style="padding-top: 12px; border-top: 1px solid var(--color-border); display: flex; justify-content: flex-end; gap: 8px;">
+        <button type="button" class="btn btn--outline" onclick="closeDoubleAbsenceModal()">إغلاق</button>
+        <button type="button" class="btn btn--primary" style="background: #0284C7; border-color: #0284C7; color: #fff;" onclick="saveDoubleAbsenceFollowUp()">
+          حفظ المتابعة في سجل التلميذ
+        </button>
+      </div>
     </div>
   </div>
 
