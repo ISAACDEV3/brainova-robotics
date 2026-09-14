@@ -528,7 +528,8 @@
         }
 
         document.getElementById('rcptDateTime').textContent = format24hDateTime(pay.date || new Date());
-        document.getElementById('rcptMethod').textContent = pay.method || (pay.status === 'unpaid' ? 'غير مدفوع (دين معلق)' : 'نقداً (Cash)');
+        const elMethod = document.getElementById('rcptMethod');
+        if (elMethod) elMethod.textContent = pay.method || (pay.status === 'unpaid' ? 'غير مدفوع (دين معلق)' : 'نقداً (Cash)');
 
         const isUnpaid = pay.status === 'unpaid' || pay.isDebt || Number(pay.amountPaid) === 0;
         const elAmount = document.getElementById('rcptAmount');
